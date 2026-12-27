@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Mordomo — a loja do Rey</title>
+<style>
+:root{--fundo:#0b2420;--fundo2:#0e2f28;--cartao:#123a31;--ouro:#d4af37;--ouro2:#f0d060;--texto:#f2ead2;--suave:#b9c9c0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--fundo),var(--fundo2));color:var(--texto);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header{text-align:center;padding:28px 16px 8px}
+.mordomo{width:110px;height:110px;margin:0 auto 8px;animation:flutuar 4s ease-in-out infinite}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+h1{color:var(--ouro);font-size:2.2rem;letter-spacing:1px}
+.tagline{font-style:italic;color:var(--suave);margin-top:4px}
+.vigia{display:inline-block;margin-top:10px;border:1px solid var(--ouro);color:var(--ouro2);border-radius:999px;padding:3px 14px;font-size:.85rem}
+nav{position:sticky;top:0;background:rgba(11,36,32,.92);backdrop-filter:blur(8px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;z-index:5}
+nav .aba{background:none;color:var(--texto);border:1px solid var(--ouro);padding:6px 14px;border-radius:999px;font-size:.95rem;cursor:pointer;font-family:inherit}
+nav .aba.ativa{background:var(--ouro);color:#0b2420;font-weight:bold}
+.capsula{display:inline-flex;border:1px solid var(--ouro);border-radius:999px;overflow:hidden;margin:4px 0 12px}
+.capsula button{background:none;border:none;color:var(--suave);padding:5px 14px;cursor:pointer;font-family:inherit;font-size:.88rem}
+.capsula button.ativa{background:var(--ouro);color:#0b2420;font-weight:bold}
+.busca{display:block;margin:14px auto;max-width:420px;width:90%;padding:10px 14px;border-radius:999px;border:1px solid var(--ouro);background:#0e2f28;color:var(--texto);font-size:1rem}
+main{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+.categoria{margin-top:26px}
+.categoria h2{color:var(--ouro);border-bottom:2px solid var(--ouro);padding-bottom:6px;margin-bottom:14px}
+.tipo h3{color:var(--ouro2);margin:18px 0 10px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.par{grid-template-columns:1fr}}
+.card{background:var(--cartao);border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:12px;text-align:center}
+.card .foto{position:relative;background:#fff;border-radius:10px;padding:8px;min-height:170px;display:flex;align-items:center;justify-content:center}
+.card img{max-width:100%;max-height:190px;object-fit:contain}
+.semfoto{color:#0b2420;font-weight:bold;font-size:1.1rem;padding:60px 0}
+.selo{position:absolute;top:8px;left:8px;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:bold}
+.selo.q{background:var(--ouro);color:#0b2420}
+.selo.p{background:#1d7a4f;color:#fff}
+.card h4{margin:10px 0 2px;font-size:1.02rem}
+.marca{color:var(--suave);font-size:.88rem}
+.preco{font-family:'Courier New',monospace;color:var(--ouro2);font-size:1.35rem;font-weight:bold;margin:6px 0 2px}
+.dura{color:var(--suave);font-size:.85rem;min-height:1.1em}
+.comprar{display:block;background:var(--ouro);color:#0b2420;font-weight:bold;text-decoration:none;border-radius:10px;padding:10px;margin-top:10px}
+.detalhes{background:none;border:1px solid var(--ouro);color:var(--ouro2);border-radius:10px;padding:8px 14px;margin-top:8px;cursor:pointer;font-family:inherit}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:20;padding:14px}
+.modal.aberto{display:flex}
+.modal .caixa{background:var(--cartao);border:1px solid var(--ouro);border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:20px;text-align:center}
+.modal img{max-width:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:10px;padding:8px}
+.modal p{text-align:left;margin:8px 0;color:var(--texto)}
+.fechar{float:right;background:none;border:none;color:var(--ouro2);font-size:1.4rem;cursor:pointer}
+footer{text-align:center;color:var(--suave);padding:22px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<svg class="mordomo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O Mordomo, robô mordomo">
+  <ellipse cx="60" cy="30" rx="20" ry="17" fill="#17503f" stroke="#d4af37" stroke-width="2.5"/>
+  <rect x="52" y="10" width="16" height="7" rx="3" fill="#d4af37"/>
+  <circle cx="53" cy="30" r="3.4" fill="#f0d060"/><circle cx="67" cy="30" r="3.4" fill="#f0d060"/>
+  <rect x="53" y="39" width="14" height="3" rx="1.5" fill="#d4af37"/>
+  <path d="M38 52 Q60 44 82 52 L86 96 Q60 104 34 96 Z" fill="#17503f" stroke="#d4af37" stroke-width="2.5"/>
+  <path d="M52 52 L60 62 L68 52 L64 50 L60 56 L56 50 Z" fill="#f2ead2"/>
+  <rect x="57" y="60" width="6" height="6" fill="#d4af37"/>
+  <rect x="57" y="70" width="6" height="6" fill="#d4af37"/>
+  <path d="M36 58 L20 74 M84 58 L100 66" stroke="#d4af37" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="102" cy="62" rx="13" ry="3.5" fill="#d4af37"/>
+  <path d="M97 62 a5 5 0 0 1 10 0 z" fill="#f0d060" stroke="#d4af37"/>
+</svg>
+<h1>O Mordomo</h1>
+<p class="tagline">Na loja do Rey, quem é tratado como rei é você.</p>
+<span class="vigia">● Vigia ativa</span>
+</header>
+<nav id="abas">
+<button class="aba ativa" onclick="filtrarCategoria('todas',this)">Todas</button>
+<button class="aba" onclick="filtrarCategoria('suplementos-e-vitaminas',this)">Suplementos e Vitaminas</button>
+<button class="aba" onclick="filtrarCategoria('pets',this)">Pets</button>
+<button class="aba" onclick="filtrarCategoria('beleza',this)">Beleza</button>
+<button class="aba" onclick="filtrarCategoria('casa',this)">Casa</button>
+</nav>
+<input class="busca" id="busca" type="search" placeholder="Buscar no armário do Mordomo…" oninput="filtrar(this.value)">
+<main>
+<section class="categoria" id="cat-suplementos-e-vitaminas"><h2>Suplementos e Vitaminas</h2>
+<div class="tipo"><h3>BCAA</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="bcaa-max-100caps">
+      <div class="foto"><div class="semfoto">Max Titanium</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>BCAA 2400 100 cápsulas</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 56,89</p>
+      <p class="dura">dura ~25 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/bcaa-2400-pote-com-100-capsulas-max-titanium/p/MLB18734045" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('bcaa-max-100caps')">Detalhes</button>
+    </article>
+<article class="card" data-slug="bcaa-blackskull-100tabs">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_630029-MLB52689349491_122022-O.jpg" alt="BCAA 2400 100 Tabletes" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>BCAA 2400 100 Tabletes</h4>
+      <p class="marca">Black Skull USA</p>
+      <p class="preco">R$ 44,99</p>
+      <p class="dura">dura ~25 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/bcaa-2400-caveira-preta-100-tabs-black-skull-sabor-sem-sabor/p/MLB24160899" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('bcaa-blackskull-100tabs')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Colágeno</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="colageno-nutrify-300g">
+      <div class="foto"><div class="semfoto">Nutrify</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Collagen Renew Verisol 300g Limão</h4>
+      <p class="marca">Nutrify</p>
+      <p class="preco">R$ 67,41</p>
+      <p class="dura">dura ~30 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/colageno-hidrolisado-nutrify-collagen-renew-sabor-limao-de-300g/p/MLB19549149" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('colageno-nutrify-300g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="colageno-sanavita-300g">
+      <div class="foto"><div class="semfoto">Sanavita</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Colágeno Skin Body 300g Neutro</h4>
+      <p class="marca">Sanavita</p>
+      <p class="preco">R$ 54,00</p>
+      <p class="dura">dura ~30 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/colageno-skin-body-neutro-300g-sanavita/up/MLBU4695298573" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('colageno-sanavita-300g')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Creatina</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="creatina-max-creapure-250g">
+      <div class="foto"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/gsn/media/uploads/produtos/foto/hnezslet/crea-max-250g.jpg" alt="Creatina Creapure 250g" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Creatina Creapure 250g</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 124,15</p>
+      <p class="dura">dura de 50 a 83 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/creatina-250g-creatina-creapure-max-titanium-ganho-de-forca-premium/p/MLB36183514" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('creatina-max-creapure-250g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="creatina-growth-250g">
+      <div class="foto"><img src="https://ishikistore.jp/wp-content/uploads/2026/04/1C80637A-B189-4813-85F4-EE79EF83025F-768x768.jpeg" alt="Creatina Monohidratada 250g" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Creatina Monohidratada 250g</h4>
+      <p class="marca">Growth Supplements</p>
+      <p class="preco">R$ 34,90</p>
+      <p class="dura">dura de 50 a 83 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/growth-supplements-creatina-monohidratada-100-pura-po-250g/p/MLB19603205" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('creatina-growth-250g')">Detalhes</button>
+    </article>
+</div>
+<div class="par">
+<article class="card" data-slug="creatina-growth-500g">
+      <div class="foto"><img src="https://paguemenoss.shop/manus-storage/product-images/creatina-monohidratada-500g-pouch-growth-supplements-3eb06cc0c6de2b32a678-c6c22765-a927-41c9-9721-d260fbee92d1_007aa5fb.png" alt="Creatina Monohidratada 500g Pouch" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Creatina Monohidratada 500g Pouch</h4>
+      <p class="marca">Growth Supplements</p>
+      <p class="preco">R$ 64,90</p>
+      <p class="dura">dura de 100 a 166 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/creatina-monohidratada-500g-pouch-growth-supplements/up/MLBU5177324326" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('creatina-growth-500g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="creatina-darklab-500g">
+      <div class="foto"><img src="https://cdn.anuncy.com/9b/9b68e10fcea35e5410d64c47597f473d/medium.jpg" alt="Creatina Pure Creatine 500g" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Creatina Pure Creatine 500g</h4>
+      <p class="marca">Dark Lab</p>
+      <p class="preco">R$ 49,90</p>
+      <p class="dura">dura de 100 a 166 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/creatina-dark-lab-premium-pure-em-po-sem-sabor-x-500g/p/MLB26796581" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('creatina-darklab-500g')">Detalhes</button>
+    </article>
+</div>
+<div class="par">
+<article class="card" data-slug="creatina-growth-1kg">
+      <div class="foto"><img src="https://i.promobit.com.br/static/p/168/166781776217533850717784131075.png" alt="Creatina Monohidratada 1kg (kit 4 × 250g)" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Creatina Monohidratada 1kg (kit 4 × 250g)</h4>
+      <p class="marca">Growth Supplements</p>
+      <p class="preco">R$ 147,26</p>
+      <p class="dura">dura até ~200 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/kit-creatina-monohidratada-1kg-growth-supplements/up/MLBU5969176125" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('creatina-growth-1kg')">Detalhes</button>
+    </article>
+<article class="card" data-slug="creatina-darklab-1kg">
+      <div class="foto"><img src="https://melhoron.com.br/uploads/products/melhores-creatinas/2-3-013d7923489bd1dc.webp" alt="Creatina Monohidratada 1kg 100% Pura" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Creatina Monohidratada 1kg 100% Pura</h4>
+      <p class="marca">Dark Lab</p>
+      <p class="preco">R$ 78,90</p>
+      <p class="dura">dura até ~200 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/creatina-monohidratada-1kg-100-pura-dark-lab/p/MLB25929487" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('creatina-darklab-1kg')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Glutamina</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="glutamina-max-300g">
+      <div class="foto"><div class="semfoto">Max Titanium</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>L-Glutamina 100% Pura 300g</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 76,99</p>
+      <p class="dura">dura ~60 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/p/MLB6099982" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('glutamina-max-300g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="glutamina-darklab-300g">
+      <div class="foto"><div class="semfoto">Dark Lab</div><span class="selo p">Melhor Preço</span></div>
+      <h4>L-Glutamine 300g</h4>
+      <p class="marca">Dark Lab</p>
+      <p class="preco">R$ 39,90</p>
+      <p class="dura">dura ~60 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/p/MLB19481867" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('glutamina-darklab-300g')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Hipercalórico</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="hipercalorico-max-14kg">
+      <div class="foto"><img src="https://m.media-amazon.com/images/I/514N74mO9DL._SS800_.jpg" alt="Mass Titanium 17500 1,4kg Chocolate" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Mass Titanium 17500 1,4kg Chocolate</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 61,39</p>
+      <p class="dura">rende ~9 doses (cerca de 9 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/hipercalorico-max-titanium-mass-titanium-17500-chocolate-14-kg-para-energia-e-ganho-muscular/p/MLB18724961" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('hipercalorico-max-14kg')">Detalhes</button>
+    </article>
+<article class="card" data-slug="hipercalorico-max-vitamina-14kg">
+      <div class="foto"><img src="https://imgprd.martinsatacado.com.br/catalogoimg/281063/01_281063_01.jpg?v=080820241233&amp;ims=1500x" alt="Mass Titanium 17500 1,4kg Vitamina de Frutas" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Mass Titanium 17500 1,4kg Vitamina de Frutas</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 59,00</p>
+      <p class="dura">rende ~9 doses (cerca de 9 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/hipercalorico-mass-titanium-14kg-sabor-vitamina-de-frutas/p/MLB18724963" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('hipercalorico-max-vitamina-14kg')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Magnésio &amp; Inositol</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="magnesio-inositol-purafor-210g">
+      <div class="foto"><img src="https://cdn.awsli.com.br/800x800/2296/2296007/produto/389973157/df3ce3803e70f9efd635de829d50261e-eu07crc6al.jpg" alt="Magnésio &amp; Inositol 210g" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Magnésio &amp; Inositol 210g</h4>
+      <p class="marca">Purafor</p>
+      <p class="preco">R$ 54,40</p>
+      <p class="dura">rende 30 doses (~30 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/suplemento-magnesio-e-inositol-210g-purafor-noite-marcacuja/p/MLB65902732" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('magnesio-inositol-purafor-210g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="magnesio-inositol-bodyaction">
+      <div class="foto"><img src="https://promosuteis.com.br/uploads/c22700d52298cd5393bb87fc185f4283.png" alt="Magnésio &amp; Inositol 210g Sabor Maracujá" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Magnésio &amp; Inositol 210g Sabor Maracujá</h4>
+      <p class="marca">Bodyaction Nutri Science</p>
+      <p class="preco">R$ 43,00</p>
+      <p class="dura">rende 30 doses (~30 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/mineralvitamina-bodyaction-nutri-science-magnesio-e-inositol-taurina-melatonina-210g-em-po-sabor-maracuja-x-210g/p/MLB35959035" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('magnesio-inositol-bodyaction')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Pré-treino</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="pretreino-max-horus-300g">
+      <div class="foto"><div class="semfoto">Max Titanium</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Pré-Treino Hórus 300g</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 64,19</p>
+      <p class="dura">rende 30 doses (~30 treinos)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/p/MLB31005509" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('pretreino-max-horus-300g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="pretreino-blackskull-bope-300g">
+      <div class="foto"><div class="semfoto">Black Skull USA</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Pré-Treino BOPE 300g Frutas Vermelhas</h4>
+      <p class="marca">Black Skull USA</p>
+      <p class="preco">R$ 44,52</p>
+      <p class="dura">rende 30 doses (~30 treinos)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/pre-treino-bope-300g-sabor-frutas-vermelhas-black-skull/p/MLB18476534" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('pretreino-blackskull-bope-300g')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Psyllium e fibras</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="psyllium-naturalvitta-500g">
+      <div class="foto"><div class="semfoto">Natural Vitta</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Psyllium 100% Puro 500g</h4>
+      <p class="marca">Natural Vitta</p>
+      <p class="preco">R$ 27,90</p>
+      <p class="dura">dura ~50 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/psyllium-100-puro-natural-500g/up/MLBU736342360" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('psyllium-naturalvitta-500g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="psyllium-pedemaisgrao-500g">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_637633-MLA82208200743_022025-O.webp" alt="Psyllium Puro Premium 500g" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Psyllium Puro Premium 500g</h4>
+      <p class="marca">Pede Mais Grão</p>
+      <p class="preco">R$ 19,90</p>
+      <p class="dura">dura ~50 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/psyllium-puro-em-po-fibras-500g-premium-natural-concentrado/up/MLBU3850337118" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('psyllium-pedemaisgrao-500g')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Termogênico</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="termogenico-max-fireblack-60caps">
+      <div class="foto"><div class="semfoto">Max Titanium</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Fire Black 60 cápsulas</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 36,90</p>
+      <p class="dura">dura ~30 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/fire-black-60-capsulas-cafeina-100-pura-termogenico-max-titanium-sabor-sem-sabor/p/MLB29432022" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('termogenico-max-fireblack-60caps')">Detalhes</button>
+    </article>
+<article class="card" data-slug="termogenico-max-fireblack-60caps">
+      <div class="foto"><div class="semfoto">Max Titanium</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Fire Black 60 cápsulas</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 36,90</p>
+      <p class="dura">dura ~30 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/fire-black-60-capsulas-cafeina-100-pura-termogenico-max-titanium-sabor-sem-sabor/p/MLB29432022" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('termogenico-max-fireblack-60caps')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Vitamina D</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="vitaminad-nutrify-120caps">
+      <div class="foto"><div class="semfoto">Nutrify</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Vitamina D3 2000UI 120 cápsulas</h4>
+      <p class="marca">Nutrify</p>
+      <p class="preco">R$ 43,58</p>
+      <p class="dura">dura ~120 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/vitamina-d3-2000ui-120-capsulas-nutrify/p/MLB25683624" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('vitaminad-nutrify-120caps')">Detalhes</button>
+    </article>
+<article class="card" data-slug="vitaminad-growth-120caps">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_638203-MLB50045240547_052022-O.webp" alt="Vitamina D Ultra 2000UI 120 cápsulas" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Vitamina D Ultra 2000UI 120 cápsulas</h4>
+      <p class="marca">Growth Supplements</p>
+      <p class="preco">R$ 39,36</p>
+      <p class="dura">dura ~120 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/vitamina-d-ultra-120-caps-growth-supplements-sem-sabor/p/MLB73071892" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('vitaminad-growth-120caps')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Whey</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="whey-dux-450g">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-22110-f6scolo1v9jv7c" alt="Whey Protein Concentrado 450g Chocolate Branco" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Whey Protein Concentrado 450g Chocolate Branco</h4>
+      <p class="marca">Dux Nutrition</p>
+      <p class="preco">R$ 103,78</p>
+      <p class="dura">rende 15 doses (~15 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/whey-protein-concentrado-pote-450g-dux-nutrition-sabor-chocolate-branco/p/MLB33979204" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('whey-dux-450g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="whey-dux-450g">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-22110-f6scolo1v9jv7c" alt="Whey Protein Concentrado 450g Chocolate Branco" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Whey Protein Concentrado 450g Chocolate Branco</h4>
+      <p class="marca">Dux Nutrition</p>
+      <p class="preco">R$ 103,78</p>
+      <p class="dura">rende 15 doses (~15 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/whey-protein-concentrado-pote-450g-dux-nutrition-sabor-chocolate-branco/p/MLB33979204" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('whey-dux-450g')">Detalhes</button>
+    </article>
+</div>
+<div class="par">
+<article class="card" data-slug="whey-max-900g">
+      <div class="foto"><img src="https://lojamaxtitanium.vtexassets.com/arquivos/ids/162007-3840-0/LEITE-1.jpg?v=639102206357900000" alt="Whey 100% 900g Sabor Leite" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Whey 100% 900g Sabor Leite</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 169,50</p>
+      <p class="dura">dura ~30 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/whey-protein-concentrado-100-max-titanium-900g-sabor-leite/p/MLB65564406" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('whey-max-900g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="whey-soldiers-900g">
+      <div class="foto"><img src="https://imgcentauro-a.akamaihd.net/1024x1024/M194AE0UA1.jpg" alt="Whey Core 70% 900g Chocolate" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Whey Core 70% 900g Chocolate</h4>
+      <p class="marca">Soldiers Nutrition</p>
+      <p class="preco">R$ 78,90</p>
+      <p class="dura">rende 30 doses (~30 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/whey-core-70-proteina-concentrada-chocolate-900g-30-doses/p/MLB74125006" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('whey-soldiers-900g')">Detalhes</button>
+    </article>
+</div>
+<div class="par">
+<article class="card" data-slug="whey-max-titanium-1kg">
+      <div class="foto"><img src="https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/10/20/102065_max-titanium-whey-pro-1kg-morango-p115466_m1_638295245467650264.webp" alt="Whey Pro Concentrado 1kg Morango" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Whey Pro Concentrado 1kg Morango</h4>
+      <p class="marca">Max Titanium</p>
+      <p class="preco">R$ 99,90</p>
+      <p class="dura">dura ~30 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/proteina-max-titanium-whey-pro-concetrado-em-po-sabor-morango-x-1kg/p/MLB6087971" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('whey-max-titanium-1kg')">Detalhes</button>
+    </article>
+<article class="card" data-slug="whey-growth-basic-1kg">
+      <div class="foto"><img src="https://www.ofertinha.com.br/wp-content/uploads/2025/12/vassd266-1536x1300.png" alt="Basic Whey 1kg Chocolate" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Basic Whey 1kg Chocolate</h4>
+      <p class="marca">Growth Supplements</p>
+      <p class="preco">R$ 69,99</p>
+      <p class="dura">dura ~30 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/proteina-growth-supplements-basic-whey-em-po-sabor-chocolate-x-1kg/p/MLB18725403" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('whey-growth-basic-1kg')">Detalhes</button>
+    </article>
+</div>
+</div>
+</section>
+<section class="categoria" id="cat-pets"><h2>Pets</h2>
+<div class="tipo"><h3>Antipulgas</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="antipulgas-frontline-plus-10-20kg">
+      <div class="foto"><div class="semfoto">Frontline · Boehringer Ingelheim</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Frontline Plus Cães 10–20kg 1 pipeta</h4>
+      <p class="marca">Frontline · Boehringer Ingelheim</p>
+      <p class="preco">R$ 47,02</p>
+      <p class="dura">protege por 30 dias — reaplicar todo mês</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/frontline-plus-pipeta-antipulgas-carrapatos-10-a-20kg/up/MLBU3756069904" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('antipulgas-frontline-plus-10-20kg')">Detalhes</button>
+    </article>
+<article class="card" data-slug="antipulgas-frontline-topspot-1-10kg">
+      <div class="foto"><div class="semfoto">Frontline · Boehringer Ingelheim</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Frontline TopSpot Cães 1–10kg 1 pipeta</h4>
+      <p class="marca">Frontline · Boehringer Ingelheim</p>
+      <p class="preco">R$ 39,99</p>
+      <p class="dura">protege por 30 dias — reaplicar todo mês</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/frontline-topspot-1-pipeta-antipulgas-para-caes-de-1-a-10-kg/up/MLBU3704458247" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('antipulgas-frontline-topspot-1-10kg')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Areia de gato</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="areia-vivaverde-4kg">
+      <div class="foto"><img src="https://d25qvdyh5ydvzo.cloudfront.net/7gnpcaq7wa1it0al7xtsvtufhsn3" alt="Areia Viva Verde Grãos Finos 4kg" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Areia Viva Verde Grãos Finos 4kg</h4>
+      <p class="marca">Viva Verde</p>
+      <p class="preco">R$ 62,90</p>
+      <p class="dura">dura ~30 dias para um gato</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/p/MLB45481717" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('areia-vivaverde-4kg')">Detalhes</button>
+    </article>
+<article class="card" data-slug="areia-bento-4kg">
+      <div class="foto"><img src="https://assets.pechinchou.com.br/media/img/products/real/f5cf5768-91b3-4eac-9baa-d8cfcced4ae2_TimMkYR_5f1fa5f.webp" alt="Areia Higiênica Bento 4kg" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Areia Higiênica Bento 4kg</h4>
+      <p class="marca">Bento</p>
+      <p class="preco">R$ 24,39</p>
+      <p class="dura">dura ~30 dias para um gato</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/p/MLB69613562" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('areia-bento-4kg')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Petiscos</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="petisco-keldog-500g">
+      <div class="foto"><div class="semfoto">Keldog · Kelco</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Bifinho Keldog 500g</h4>
+      <p class="marca">Keldog · Kelco</p>
+      <p class="preco">R$ 28,96</p>
+      <p class="dura">dura de 3 a 4 semanas</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/p/MLB32008004" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('petisco-keldog-500g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="petisco-pedigree-biscrok-500g">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_655031-MLU74110449666_012024-O.webp" alt="Biscrok Raças Grandes Leite 500g" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Biscrok Raças Grandes Leite 500g</h4>
+      <p class="marca">Pedigree</p>
+      <p class="preco">R$ 25,80</p>
+      <p class="dura">dura de 3 a 4 semanas</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/petisco-para-caes-adultos-racas-grandes-leite-pedigree-biscrok-pouch-500g/p/MLB16197302" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('petisco-pedigree-biscrok-500g')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Ração de gato</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="racao-golden-gato-castrado">
+      <div class="foto"><img src="https://cdn.awsli.com.br/800x800/2800/2800651/produto/345482192/racao_golden_para_gatos_castrados_frango_10_1_kg_920_1_1d321c4d23403a35dfbca1ffc-4ibggxde43.webp" alt="Ração Golden Gato Castrado 10,1kg" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Ração Golden Gato Castrado 10,1kg</h4>
+      <p class="marca">Golden · PremieRpet</p>
+      <p class="preco">R$ 164,00</p>
+      <p class="dura">dura ~50 dias para um gato adulto</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/racao-golden-gato-castrado-adulto-sabor-frango-101kg/p/MLB10190738" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('racao-golden-gato-castrado')">Detalhes</button>
+    </article>
+<article class="card" data-slug="racao-granplus-101">
+      <div class="foto"><img src="https://www.zebupetcenter.com.br/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/1/3/13746_colocar_no_site.png" alt="Ração GranPlus Menu Gato Castrado Carne e Arroz 10,1kg" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Ração GranPlus Menu Gato Castrado Carne e Arroz 10,1kg</h4>
+      <p class="marca">GranPlus · Affinity</p>
+      <p class="preco">R$ 138,90</p>
+      <p class="dura">dura ~50 dias para um gato adulto</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/alimento-gran-plus-menu-castrados-para-gato-adulto-sabor-carne-y-arroz-de-101-kg/p/MLB10628109" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('racao-granplus-101')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Sachês para gatos</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="sache-royalcanin-12un">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_Q_NP_2X_994048-MLA99447642878_112025-V.jpeg" alt="Sachê Gatos Castrados Caixa 12 × 85g" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Sachê Gatos Castrados Caixa 12 × 85g</h4>
+      <p class="marca">Royal Canin</p>
+      <p class="preco">R$ 85,99</p>
+      <p class="dura">dura ~12 dias (1 sachê por dia)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/royal-canin-sache-sterilised-pedacos-gatos-castrados-85g-caixa-c-12un/p/MLB39867925" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('sache-royalcanin-12un')">Detalhes</button>
+    </article>
+<article class="card" data-slug="sache-royalcanin-12un">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_Q_NP_2X_994048-MLA99447642878_112025-V.jpeg" alt="Sachê Gatos Castrados Caixa 12 × 85g" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Sachê Gatos Castrados Caixa 12 × 85g</h4>
+      <p class="marca">Royal Canin</p>
+      <p class="preco">R$ 85,99</p>
+      <p class="dura">dura ~12 dias (1 sachê por dia)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/royal-canin-sache-sterilised-pedacos-gatos-castrados-85g-caixa-c-12un/p/MLB39867925" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('sache-royalcanin-12un')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Shampoo pet</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="shampoo-pet-beeps-500ml">
+      <div class="foto"><img src="https://cdn.awsli.com.br/2500x2500/2654/2654492/produto/400577579/116592-vx0jr32y7d.png" alt="Shampoo Beeps Neutro Maçã Verde 500ml" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Shampoo Beeps Neutro Maçã Verde 500ml</h4>
+      <p class="marca">Pet Society</p>
+      <p class="preco">R$ 34,84</p>
+      <p class="dura">dura de 1 a 2 meses de banhos</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/shampoo-neutro-pet-society-beeps-maca-verde-caes-gatos-500ml/p/MLB28211053" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('shampoo-pet-beeps-500ml')">Detalhes</button>
+    </article>
+<article class="card" data-slug="shampoo-pet-sanol-500ml">
+      <div class="foto"><div class="semfoto">Sanol Dog</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Shampoo Sanol Dog Neutro Camomila 500ml</h4>
+      <p class="marca">Sanol Dog</p>
+      <p class="preco">R$ 19,29</p>
+      <p class="dura">dura de 1 a 2 meses de banhos</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/shampoo-neutro-sanol-dog-500ml-fragrncia-camomila/p/MLB26668347" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('shampoo-pet-sanol-500ml')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Tapete higiênico</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="tapete-higienico-50un">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-m72ftu49x99se0.webp" alt="Tapete Higiênico para Cachorro 50 Unidades 60x55cm" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Tapete Higiênico para Cachorro 50 Unidades 60x55cm</h4>
+      <p class="marca">Standard</p>
+      <p class="preco">R$ 46,69</p>
+      <p class="dura">dura de 25 a 50 dias, conforme o uso</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/p/MLB28131416" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('tapete-higienico-50un')">Detalhes</button>
+    </article>
+<article class="card" data-slug="tapete-higienico-50un">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-m72ftu49x99se0.webp" alt="Tapete Higiênico para Cachorro 50 Unidades 60x55cm" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Tapete Higiênico para Cachorro 50 Unidades 60x55cm</h4>
+      <p class="marca">Standard</p>
+      <p class="preco">R$ 46,69</p>
+      <p class="dura">dura de 25 a 50 dias, conforme o uso</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/p/MLB28131416" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('tapete-higienico-50un')">Detalhes</button>
+    </article>
+</div>
+</div>
+</section>
+<section class="categoria" id="cat-beleza"><h2>Beleza</h2>
+<div class="tipo"><h3>Base</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="base-maybelline-fitme-30ml">
+      <div class="foto"><div class="semfoto">Maybelline</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Base Fit Me Matte + Poreless FPS 22 30ml Cor 235</h4>
+      <p class="marca">Maybelline</p>
+      <p class="preco">R$ 60,43</p>
+      <p class="dura">dura de 1 a 3 meses, conforme o uso</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/base-liquida-matte-poros-invisiveis-fps-22-cor-235-fit-me-maybelline-30ml/p/MLB28983397" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('base-maybelline-fitme-30ml')">Detalhes</button>
+    </article>
+<article class="card" data-slug="base-payot-30ml">
+      <div class="foto"><img src="https://cea.vtexassets.com/arquivos/ids/58863156/Foto-0.jpg?v=638750652245400000" alt="Base Matte Alta Cobertura 30ml" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Base Matte Alta Cobertura 30ml</h4>
+      <p class="marca">Payot</p>
+      <p class="preco">R$ 37,99</p>
+      <p class="dura">dura de 1 a 3 meses, conforme o uso</p>
+      <a class="comprar" href="https://produto.mercadolivre.com.br/MLB-3756906841-base-matte-payot-alta-cobertura-30ml-_JM" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('base-payot-30ml')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Batom</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="batom-maybelline-vinyl-ink">
+      <div class="foto"><div class="semfoto">Maybelline</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Batom Líquido SuperStay Vinyl Ink 4,2ml Cor 35 Cheeky</h4>
+      <p class="marca">Maybelline</p>
+      <p class="preco">R$ 65,66</p>
+      <p class="dura">dura de 2 a 4 meses, conforme o uso</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/batom-liquido-vinyl-ink-16h-vegano-35-cheeky-superstay-maybelline-42ml/p/MLB19465754" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('batom-maybelline-vinyl-ink')">Detalhes</button>
+    </article>
+<article class="card" data-slug="batom-eudora-niina-secrets">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_Q_NP_2X_637104-MLB75437764375_032024-E-batom-niina-secrets-skinny-matte-4ml-eudora-escolha-cor.webp" alt="Batom Líquido Skinny Matte Niina Secrets" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Batom Líquido Skinny Matte Niina Secrets</h4>
+      <p class="marca">Eudora</p>
+      <p class="preco">R$ 47,80</p>
+      <p class="dura">dura de 2 a 4 meses, conforme o uso</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/batom-liquido-niina-secrets-skinny-matte-aveludado-eudora/up/MLBU3815159839" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('batom-eudora-niina-secrets')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Demaquilante</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="demaquilante-nivea-bifasico-125ml">
+      <div class="foto"><div class="semfoto">NIVEA</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Demaquilante Bifásico 125ml</h4>
+      <p class="marca">NIVEA</p>
+      <p class="preco">R$ 33,90</p>
+      <p class="dura">dura de 1 a 2 meses</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/nivea-demaquilante-bifasico-125ml-remove-maquiagem-prova-dagua-protege-cilios-gentil-com-a-pele/p/MLB24154306" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('demaquilante-nivea-bifasico-125ml')">Detalhes</button>
+    </article>
+<article class="card" data-slug="demaquilante-nivea-bifasico-125ml">
+      <div class="foto"><div class="semfoto">NIVEA</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Demaquilante Bifásico 125ml</h4>
+      <p class="marca">NIVEA</p>
+      <p class="preco">R$ 33,90</p>
+      <p class="dura">dura de 1 a 2 meses</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/nivea-demaquilante-bifasico-125ml-remove-maquiagem-prova-dagua-protege-cilios-gentil-com-a-pele/p/MLB24154306" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('demaquilante-nivea-bifasico-125ml')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Hidratante corporal</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="cerave-locao-473ml">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_690107-MLA106787927508_022026-F.webp" alt="Loção Hidratante CeraVe 473ml" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Loção Hidratante CeraVe 473ml</h4>
+      <p class="marca">CeraVe</p>
+      <p class="preco">R$ 92,99</p>
+      <p class="dura">dura ~90 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473ml/p/MLB21361292" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('cerave-locao-473ml')">Detalhes</button>
+    </article>
+<article class="card" data-slug="cetaphil-473ml">
+      <div class="foto"><img src="https://www.cosmetis.com.br/media/catalog/product/cache/6a07dc51f9d779ff49cc29bcf8dc0d4c/c/e/cetaphildailyadvancelocao473ml.jpg" alt="Loção Hidratante Cetaphil 473ml" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Loção Hidratante Cetaphil 473ml</h4>
+      <p class="marca">Cetaphil</p>
+      <p class="preco">R$ 65,90</p>
+      <p class="dura">dura ~90 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/cetaphil-locao-hidratante-corporal-e-facial-para-pele-sensivel-normal-a-seca-473ml-hidratacao-48h/p/MLB20772474" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('cetaphil-473ml')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Máscara capilar</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="mascara-elseve-collagen-300g">
+      <div class="foto"><div class="semfoto">Elseve · L&#x27;Oréal Paris</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Máscara Collagen Lifter 300g</h4>
+      <p class="marca">Elseve · L&#x27;Oréal Paris</p>
+      <p class="preco">R$ 24,60</p>
+      <p class="dura">dura de 1 a 2 meses, conforme o uso</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/loreal-paris-elseve-collagen-lifter-mascara-de-tratamento-condicionante-efeito-teia-para-resgate-de-massa-com-peptideos-de-colageno-reconstroi-a-fibra-e-da-volume-por-72h-300g/p/MLB64176719" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('mascara-elseve-collagen-300g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="mascara-elseve-collagen-300g">
+      <div class="foto"><div class="semfoto">Elseve · L&#x27;Oréal Paris</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Máscara Collagen Lifter 300g</h4>
+      <p class="marca">Elseve · L&#x27;Oréal Paris</p>
+      <p class="preco">R$ 24,60</p>
+      <p class="dura">dura de 1 a 2 meses, conforme o uso</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/loreal-paris-elseve-collagen-lifter-mascara-de-tratamento-condicionante-efeito-teia-para-resgate-de-massa-com-peptideos-de-colageno-reconstroi-a-fibra-e-da-volume-por-72h-300g/p/MLB64176719" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('mascara-elseve-collagen-300g')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Máscara de cílios</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="rimel-maybelline-colossal-aprova">
+      <div class="foto"><img src="https://a-static.mlcdn.com.br/800x560/mascara-de-cilios-maybelline-the-colossal-volum-express-a-prova-d-agua/epocacosmeticos-integra/10037/a18ad9cc8ac45e5db097c9cc313c9591.jpg" alt="Máscara de Cílios The Colossal à Prova d&#x27;Água" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Máscara de Cílios The Colossal à Prova d&#x27;Água</h4>
+      <p class="marca">Maybelline</p>
+      <p class="preco">R$ 69,90</p>
+      <p class="dura">dura ~3 meses</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/mascara-impermeavel-maybelline-colossal-para-cilios/p/MLB22144764" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('rimel-maybelline-colossal-aprova')">Detalhes</button>
+    </article>
+<article class="card" data-slug="rimel-maybelline-colossal">
+      <div class="foto"><div class="semfoto">Maybelline</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Máscara de Cílios The Colossal Volum&#x27; Express</h4>
+      <p class="marca">Maybelline</p>
+      <p class="preco">R$ 35,01</p>
+      <p class="dura">dura ~3 meses</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/mascara-de-cilios-lavavel-longa-duracao-9x-mais-volume-e-definicao-nao-empelota-cor-preto-the-colossal-volum-express-maybelline-ny-8ml/p/MLB10632463" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('rimel-maybelline-colossal')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Protetor solar corporal</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="protetor-neutrogena-fps50-200ml">
+      <div class="foto"><div class="semfoto">Neutrogena</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Protetor Solar Corporal Sun Fresh FPS 50 200ml</h4>
+      <p class="marca">Neutrogena</p>
+      <p class="preco">R$ 54,60</p>
+      <p class="dura">dura de 2 a 4 semanas de uso diário</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/neutrogena-sun-fresh-protetor-solar-fps-50-creme-200-ml/p/MLB16139137" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('protetor-neutrogena-fps50-200ml')">Detalhes</button>
+    </article>
+<article class="card" data-slug="protetor-nivea-fps50-200ml">
+      <div class="foto"><div class="semfoto">NIVEA</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Protetor Solar SUN Protect &amp; Hidrata FPS 50 200ml</h4>
+      <p class="marca">NIVEA</p>
+      <p class="preco">R$ 37,54</p>
+      <p class="dura">dura de 2 a 4 semanas de uso diário</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/protetor-solar-nivea-sun-protect-hidrata-creme-fps-50-200ml/p/MLB17413375" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('protetor-nivea-fps50-200ml')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Reparador de pele</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="cicaplast-baume-b5">
+      <div class="foto"><img src="https://product-data.raiadrogasil.io/images/5026266.webp" alt="Cicaplast Baume B5+ 40ml" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Cicaplast Baume B5+ 40ml</h4>
+      <p class="marca">La Roche-Posay</p>
+      <p class="preco">R$ 75,82</p>
+      <p class="dura">dura ~60 dias no uso diário</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/creme-multirreparador-pele-sensivel-cicaplast-baume-b5-la-roche-posay-40ml/p/MLB24326256" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('cicaplast-baume-b5')">Detalhes</button>
+    </article>
+<article class="card" data-slug="bepantol-40g">
+      <div class="foto"><img src="https://images.tcdn.com.br/img/img_prod/1221238/bepantol_derma_creme_hidratante_multirrestaurador_pele_extrasseca_40g_6665_1_5951c45793f0bcf6236d224f126db40e.jpg" alt="Bepantol Derma Creme Multirrestaurador 40g" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Bepantol Derma Creme Multirrestaurador 40g</h4>
+      <p class="marca">Bepantol · Bayer</p>
+      <p class="preco">R$ 28,17</p>
+      <p class="dura">dura ~60 dias no uso diário</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/bepantol-derma-hidratante-multirrestaurador-para-pele-seca-40g/p/MLB18391372" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('bepantol-40g')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Sabonete facial</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="sabonete-principia-gl01-200g">
+      <div class="foto"><div class="semfoto">Principia</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Gel de Limpeza Facial GL-01 200g</h4>
+      <p class="marca">Principia</p>
+      <p class="preco">R$ 44,00</p>
+      <p class="dura">dura ~2 meses</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/principia-gel-de-limpeza-facial-gl-01-200g/up/MLBU3485699642" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('sabonete-principia-gl01-200g')">Detalhes</button>
+    </article>
+<article class="card" data-slug="sabonete-principia-gl01-200g">
+      <div class="foto"><div class="semfoto">Principia</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Gel de Limpeza Facial GL-01 200g</h4>
+      <p class="marca">Principia</p>
+      <p class="preco">R$ 44,00</p>
+      <p class="dura">dura ~2 meses</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/principia-gel-de-limpeza-facial-gl-01-200g/up/MLBU3485699642" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('sabonete-principia-gl01-200g')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Shampoo</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="shampoo-pantene-400ml">
+      <div class="foto"><div class="semfoto">Pantene</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Shampoo Pro-V Hidratação 400ml</h4>
+      <p class="marca">Pantene</p>
+      <p class="preco">R$ 32,99</p>
+      <p class="dura">dura de 30 a 60 dias, conforme o uso</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/shampoo-pantene-pro-v-hidrataco-400ml/p/MLB19176510" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('shampoo-pantene-400ml')">Detalhes</button>
+    </article>
+<article class="card" data-slug="shampoo-clear-men-400ml">
+      <div class="foto"><img src="https://qualidoc-plataforma.s3.us-east-2.amazonaws.com/attachments/620a7aaf-d8b9-465f-825e-770863972021.jpeg" alt="Shampoo Anticaspa Ice Cool Menthol 400ml" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Shampoo Anticaspa Ice Cool Menthol 400ml</h4>
+      <p class="marca">Clear Men</p>
+      <p class="preco">R$ 23,89</p>
+      <p class="dura">dura de 30 a 60 dias, conforme o uso</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/clear-men-shampoo-anticaspa-ice-cool-menthol-400ml/p/MLB24299741" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('shampoo-clear-men-400ml')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Skincare</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="kit-principia-fps60">
+      <div class="foto"><img src="https://epocacosmeticos.vteximg.com.br/arquivos/ids/1501333/Kits-138-03.png?v=639077106611030000" alt="Kit Principia Skincare com Protetor Solar FPS 60" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Kit Principia Skincare com Protetor Solar FPS 60</h4>
+      <p class="marca">Principia</p>
+      <p class="preco">R$ 98,14</p>
+      <p class="dura">dura ~45 dias de rotina</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/kit-principia-para-rotina-de-skincare-pele-sensivel-com-protetor-solar-fps-60/p/MLB53618239" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('kit-principia-fps60')">Detalhes</button>
+    </article>
+<article class="card" data-slug="kit-principia-fps40">
+      <div class="foto"><img src="https://product-data.raiadrogasil.io/images/16630531.webp" alt="Kit Principia Hidratação e Proteção FPS 40" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Kit Principia Hidratação e Proteção FPS 40</h4>
+      <p class="marca">Principia</p>
+      <p class="preco">R$ 68,89</p>
+      <p class="dura">dura ~45 dias de rotina</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/principia-kit-hidratacao-e-protecao-ch-01-ps-01-fps-40-todo-tipo-de-pele-dianoite/p/MLB54847208" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('kit-principia-fps40')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Óleo capilar</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="oleo-wella-100ml">
+      <div class="foto"><img src="https://imgmarketplace.lojasrenner.com.br/20001/6679/7010706019281/7510712983501/1.jpeg" alt="Óleo Capilar Oil Reflections 100ml" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Óleo Capilar Oil Reflections 100ml</h4>
+      <p class="marca">Wella Professionals</p>
+      <p class="preco">R$ 79,95</p>
+      <p class="dura">dura ~90 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/oleo-capilar-oil-reflections-wella-100ml/p/MLB19314257" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('oleo-wella-100ml')">Detalhes</button>
+    </article>
+<article class="card" data-slug="elseve-oleo-extraordinario">
+      <div class="foto"><img src="https://images.tcdn.com.br/img/img_prod/1288134/oleo_extraordinario_para_cabelos_100ml_elseve_53_4_31272fad01d228031cb4be1248f955dd.jpg" alt="Elseve Óleo Extraordinário 100ml" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Elseve Óleo Extraordinário 100ml</h4>
+      <p class="marca">L&#x27;Oréal Paris</p>
+      <p class="preco">R$ 31,99</p>
+      <p class="dura">dura ~90 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/elseve-oleo-extraordinario-nutricao-anti-frizz-100ml/p/MLB26080271" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('elseve-oleo-extraordinario')">Detalhes</button>
+    </article>
+</div>
+</div>
+</section>
+<section class="categoria" id="cat-casa"><h2>Casa</h2>
+<div class="tipo"><h3>Amaciante</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="amaciante-downy-3l">
+      <div class="foto"><div class="semfoto">Downy</div><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Amaciante Concentrado Brisa de Verão 3L</h4>
+      <p class="marca">Downy</p>
+      <p class="preco">R$ 45,90</p>
+      <p class="dura">dura ~3 meses de lavagens</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/amaciante-downy-concentrado-brisa-de-verao-3l-rende-12l/p/MLB16086214" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('amaciante-downy-3l')">Detalhes</button>
+    </article>
+<article class="card" data-slug="amaciante-downy-3l">
+      <div class="foto"><div class="semfoto">Downy</div><span class="selo p">Melhor Preço</span></div>
+      <h4>Amaciante Concentrado Brisa de Verão 3L</h4>
+      <p class="marca">Downy</p>
+      <p class="preco">R$ 45,90</p>
+      <p class="dura">dura ~3 meses de lavagens</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/amaciante-downy-concentrado-brisa-de-verao-3l-rende-12l/p/MLB16086214" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('amaciante-downy-3l')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Lava-roupas</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="omo-5l">
+      <div class="foto"><img src="https://phygital-files.mercafacil.com/catalogo/uploads/produto/lava_roupas_l_quido_omo_lavagem_perfeita_gal_o_5l_embalagem_econ_mica_fcd31abe-bcb1-4cec-8725-b265ac3e411a.png" alt="Lava Roupas Líquido Omo Lavagem Perfeita 5L" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Lava Roupas Líquido Omo Lavagem Perfeita 5L</h4>
+      <p class="marca">Omo</p>
+      <p class="preco">R$ 52,99</p>
+      <p class="dura">rende ~50 lavagens (~65 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/sabao-liquido-omo-lavagem-perfeita-lavagem-5l-galao/p/MLB18393205" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('omo-5l')">Detalhes</button>
+    </article>
+<article class="card" data-slug="brilhante-5l">
+      <div class="foto"><img src="https://www.ofertinha.com.br/wp-content/uploads/2026/04/sdsvddbb.png" alt="Lava Roupas Líquido Brilhante Limpeza Total 5L" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Lava Roupas Líquido Brilhante Limpeza Total 5L</h4>
+      <p class="marca">Brilhante</p>
+      <p class="preco">R$ 32,99</p>
+      <p class="dura">rende 50 lavagens (~65 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/lava-roupas-liquido-brilhante-limpeza-total-5-l-tira-manchas/p/MLB64254812" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('brilhante-5l')">Detalhes</button>
+    </article>
+</div>
+<div class="par">
+<article class="card" data-slug="omo-lavanderia-7l">
+      <div class="foto"><img src="https://edona.com.br/cdn/shop/collections/produtos-de-limpeza-179579.png?v=1769535844" alt="Lava Roupas Líquido Omo Lavanderia Profissional 7L" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Lava Roupas Líquido Omo Lavanderia Profissional 7L</h4>
+      <p class="marca">Omo</p>
+      <p class="preco">R$ 77,29</p>
+      <p class="dura">rende 100 lavagens (~90 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/lava-roupas-liquido-omo-lavanderia-profissional-lavagem-7-l/p/MLB17001072" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('omo-lavanderia-7l')">Detalhes</button>
+    </article>
+<article class="card" data-slug="lava-tixan-7l">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-7rbmu-m5kda8wawnuoe6" alt="Lava Roupas Líquido Tixan Ypê Primavera 7L" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Lava Roupas Líquido Tixan Ypê Primavera 7L</h4>
+      <p class="marca">Tixan Ypê</p>
+      <p class="preco">R$ 72,09</p>
+      <p class="dura">rende 90 lavagens (~90 dias)</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/lava-roupas-liquido-tixan-ype-primavera-7-litros/p/MLB19466433" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('lava-tixan-7l')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Papel higiênico</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="neve-supreme-24-rolos">
+      <div class="foto"><img src="https://www.svicente.com.br/on/demandware.static/-/Sites-storefront-catalog-sv/default/dw4050322f/Produtos/655520-7891172433085-papel%20higienico%20neve%20folha%20tripla%20neutro%20supreme%2020mt%20leve%2024%20pague%2021-neve-3.jpg" alt="Papel Higiênico Neve Supreme Folha Tripla 24 Rolos" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Papel Higiênico Neve Supreme Folha Tripla 24 Rolos</h4>
+      <p class="marca">Neve</p>
+      <p class="preco">R$ 34,90</p>
+      <p class="dura">dura de 24 a 48 dias, conforme a casa</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/papel-higienico-neve-supreme-folha-tripla-kit-com-24-rolos/p/MLB16084358" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('neve-supreme-24-rolos')">Detalhes</button>
+    </article>
+<article class="card" data-slug="neve-supreme-24-rolos">
+      <div class="foto"><img src="https://www.svicente.com.br/on/demandware.static/-/Sites-storefront-catalog-sv/default/dw4050322f/Produtos/655520-7891172433085-papel%20higienico%20neve%20folha%20tripla%20neutro%20supreme%2020mt%20leve%2024%20pague%2021-neve-3.jpg" alt="Papel Higiênico Neve Supreme Folha Tripla 24 Rolos" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Papel Higiênico Neve Supreme Folha Tripla 24 Rolos</h4>
+      <p class="marca">Neve</p>
+      <p class="preco">R$ 34,90</p>
+      <p class="dura">dura de 24 a 48 dias, conforme a casa</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/papel-higienico-neve-supreme-folha-tripla-kit-com-24-rolos/p/MLB16084358" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('neve-supreme-24-rolos')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Refil de purificador</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="refil-electrolux-acqua-pure">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_764049-MLA114244626520_082026-F.jpg" alt="Kit 2 Refil de Água Acqua Pure Electrolux" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Kit 2 Refil de Água Acqua Pure Electrolux</h4>
+      <p class="marca">Electrolux</p>
+      <p class="preco">R$ 156,52</p>
+      <p class="dura">o par dura ~12 meses</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/kit-2-refil-de-agua-acqua-pure-electrolux-pe12a-pe12b-pe12g-cor-marrom-claro/p/MLB44016982" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('refil-electrolux-acqua-pure')">Detalhes</button>
+    </article>
+<article class="card" data-slug="refil-ibbl-cz7">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_921096-MLA109557412040_042026-B.jpeg" alt="Kit 2 Refil Protection CZ+7 para Purificador IBBL" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Kit 2 Refil Protection CZ+7 para Purificador IBBL</h4>
+      <p class="marca">IBBL</p>
+      <p class="preco">R$ 120,99</p>
+      <p class="dura">o par dura ~12 meses</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/ibbl-kit-2-refil-protection-antigo-modelo-cz7/p/MLB47440828" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('refil-ibbl-cz7')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Repelente e inseticida</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="repelente-raid-refil-329ml">
+      <div class="foto"><img src="https://static.paodeacucar.com/img/uploads/1/301/33025301.png" alt="Repelente Elétrico Líquido 45 Noites Refil 32,9ml" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Repelente Elétrico Líquido 45 Noites Refil 32,9ml</h4>
+      <p class="marca">Raid</p>
+      <p class="preco">R$ 21,99</p>
+      <p class="dura">dura 45 noites</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/repelente-eletrico-liquido-raid-45-noites-refil-de-329-ml/p/MLB18400210" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('repelente-raid-refil-329ml')">Detalhes</button>
+    </article>
+<article class="card" data-slug="repelente-raid-refil-329ml">
+      <div class="foto"><img src="https://static.paodeacucar.com/img/uploads/1/301/33025301.png" alt="Repelente Elétrico Líquido 45 Noites Refil 32,9ml" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Repelente Elétrico Líquido 45 Noites Refil 32,9ml</h4>
+      <p class="marca">Raid</p>
+      <p class="preco">R$ 21,99</p>
+      <p class="dura">dura 45 noites</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/repelente-eletrico-liquido-raid-45-noites-refil-de-329-ml/p/MLB18400210" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('repelente-raid-refil-329ml')">Detalhes</button>
+    </article>
+</div>
+</div>
+<div class="tipo"><h3>Água sanitária</h3><div class="capsula"><button class="ativa" onclick="modoTipo(this,'ambos')">Comparativo</button><button onclick="modoTipo(this,'qualidade')">Melhor Qualidade</button><button onclick="modoTipo(this,'preco')">Melhor Preço</button></div>
+<div class="par">
+<article class="card" data-slug="qboa-5l">
+      <div class="foto"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/beirario/media/uploads/produtos/foto/bc95bac9293dafile.png" alt="Água Sanitária Qboa Múltiplo Uso 5L" loading="lazy"><span class="selo q">Melhor Qualidade</span></div>
+      <h4>Água Sanitária Qboa Múltiplo Uso 5L</h4>
+      <p class="marca">Qboa</p>
+      <p class="preco">R$ 31,40</p>
+      <p class="dura">dura ~60 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/agua-sanitaria-qboa-5-l/p/MLB35155080" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('qboa-5l')">Detalhes</button>
+    </article>
+<article class="card" data-slug="qboa-5l">
+      <div class="foto"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/beirario/media/uploads/produtos/foto/bc95bac9293dafile.png" alt="Água Sanitária Qboa Múltiplo Uso 5L" loading="lazy"><span class="selo p">Melhor Preço</span></div>
+      <h4>Água Sanitária Qboa Múltiplo Uso 5L</h4>
+      <p class="marca">Qboa</p>
+      <p class="preco">R$ 31,40</p>
+      <p class="dura">dura ~60 dias</p>
+      <a class="comprar" href="https://www.mercadolivre.com.br/agua-sanitaria-qboa-5-l/p/MLB35155080" target="_blank" rel="noopener">Comprar no Mercado Livre</a>
+      <button class="detalhes" onclick="abrirProduto('qboa-5l')">Detalhes</button>
+    </article>
+</div>
+</div>
+</section>
+</main>
+<div class="modal" id="modal" onclick="if(event.target===this)fecharProduto()">
+  <div class="caixa">
+    <button class="fechar" onclick="fecharProduto()">×</button>
+    <div id="modal-conteudo"></div>
+  </div>
+</div>
+<footer>O Mordomo vigia os preços e os ciclos de reposição para Vossa Majestade.<br>Compras concluídas no Mercado Livre.</footer>
+<script>
+const PRODUTOS = {"base-payot-30ml": {"name": "Base Matte Alta Cobertura 30ml", "brand": "Payot", "price": "R$ 37,99", "desc": "A base matte de alta cobertura da Payot, frasco de 30 ml: marca brasileira tradicional de maquiagem, com a melhor nota média da categoria no Mercado Livre (4,8). O menor preço dos 30 ml entre as bases que prestam.", "dose": "Base líquida matte de 30 ml — a mais bem avaliada da categoria no Mercado Livre (4,8).", "dura": "dura de 1 a 3 meses, conforme o uso", "url": "https://produto.mercadolivre.com.br/MLB-3756906841-base-matte-payot-alta-cobertura-30ml-_JM", "img": "https://cea.vtexassets.com/arquivos/ids/58863156/Foto-0.jpg?v=638750652245400000", "need": "Base"}, "base-maybelline-fitme-30ml": {"name": "Base Fit Me Matte + Poreless FPS 22 30ml Cor 235", "brand": "Maybelline", "price": "R$ 60,43", "desc": "A Fit Me Matte + Poreless da Maybelline, frasco de 30 ml com FPS 22: a base líquida mais vendida do Mercado Livre, acabamento matte pensado para pele mista e oleosa. Um frasco dura de 1 a 3 meses de uso diário.", "dose": "Base líquida de 30 ml com FPS 22 — a mais vendida da categoria no Mercado Livre.", "dura": "dura de 1 a 3 meses, conforme o uso", "url": "https://www.mercadolivre.com.br/base-liquida-matte-poros-invisiveis-fps-22-cor-235-fit-me-maybelline-30ml/p/MLB28983397", "img": "", "need": "Base"}, "batom-eudora-niina-secrets": {"name": "Batom Líquido Skinny Matte Niina Secrets", "brand": "Eudora", "price": "R$ 47,80", "desc": "O batom líquido Skinny Matte da linha Niina Secrets, da Eudora: acabamento matte confortável da marca do Grupo Boticário criada com a influenciadora. O menor preço entre os batons líquidos de marca grande.", "dose": "Batom líquido matte da linha Niina Secrets, da Eudora (Grupo Boticário).", "dura": "dura de 2 a 4 meses, conforme o uso", "url": "https://www.mercadolivre.com.br/batom-liquido-niina-secrets-skinny-matte-aveludado-eudora/up/MLBU3815159839", "img": "https://http2.mlstatic.com/D_Q_NP_2X_637104-MLB75437764375_032024-E-batom-niina-secrets-skinny-matte-4ml-eudora-escolha-cor.webp", "need": "Batom"}, "batom-maybelline-vinyl-ink": {"name": "Batom Líquido SuperStay Vinyl Ink 4,2ml Cor 35 Cheeky", "brand": "Maybelline", "price": "R$ 65,66", "desc": "O SuperStay Vinyl Ink da Maybelline, batom líquido de 4,2 ml com acabamento vinil e duração de até 16 horas segundo a marca: é o batom mais avaliado do Mercado Livre, com quase 70 mil avaliações na loja oficial.", "dose": "Batom líquido de longa duração (até 16h, segundo a marca) — o mais avaliado do Mercado Livre, com quase 70 mil avaliações.", "dura": "dura de 2 a 4 meses, conforme o uso", "url": "https://www.mercadolivre.com.br/batom-liquido-vinyl-ink-16h-vegano-35-cheeky-superstay-maybelline-42ml/p/MLB19465754", "img": "", "need": "Batom"}, "demaquilante-nivea-bifasico-125ml": {"name": "Demaquilante Bifásico 125ml", "brand": "NIVEA", "price": "R$ 33,90", "desc": "O demaquilante bifásico da NIVEA, frasco de 125 ml: as duas fases (óleo e água) removem maquiagem à prova d'água, inclusive máscara de cílios, sem esfregar. Um frasco dura de 1 a 2 meses de uso noturno.", "dose": "Frasco de 125 ml — agitar antes de usar para misturar as duas fases.", "dura": "dura de 1 a 2 meses", "url": "https://www.mercadolivre.com.br/nivea-demaquilante-bifasico-125ml-remove-maquiagem-prova-dagua-protege-cilios-gentil-com-a-pele/p/MLB24154306", "img": "", "need": "Demaquilante"}, "cetaphil-473ml": {"name": "Loção Hidratante Cetaphil 473ml", "brand": "Cetaphil", "price": "R$ 65,90", "desc": "Loção Hidratante Cetaphil no frasco de 473 ml com válvula pump: hidratação leve de uso diário, sem fragrância, da marca mais recomendada para peles sensíveis. É a posição de melhor preço dos hidratantes de 473 ml — o mesmo tamanho da CeraVe, por menos.", "dose": "Frasco de 473ml — o mesmo tamanho da CeraVe, por menos: a loção da Cetaphil, a marca das peles sensíveis.", "dura": "dura ~90 dias", "url": "https://www.mercadolivre.com.br/cetaphil-locao-hidratante-corporal-e-facial-para-pele-sensivel-normal-a-seca-473ml-hidratacao-48h/p/MLB20772474", "img": "https://www.cosmetis.com.br/media/catalog/product/cache/6a07dc51f9d779ff49cc29bcf8dc0d4c/c/e/cetaphildailyadvancelocao473ml.jpg", "need": "Hidratante corporal"}, "cerave-locao-473ml": {"name": "Loção Hidratante CeraVe 473ml", "brand": "CeraVe", "price": "R$ 92,99", "desc": "Loção Hidratante CeraVe no frasco grande de 473 ml, com 3 ceramidas e ácido hialurônico, sem perfume. É a loção corporal de uso diário desenvolvida com dermatologistas — o frasco com pump rende o corpo todo por semanas.", "dose": "Com 3 ceramidas, para o corpo todo, uso diário.", "dura": "dura ~90 dias", "url": "https://www.mercadolivre.com.br/locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473ml/p/MLB21361292", "img": "https://http2.mlstatic.com/D_NQ_NP_2X_690107-MLA106787927508_022026-F.webp", "need": "Hidratante corporal"}, "mascara-elseve-collagen-300g": {"name": "Máscara Collagen Lifter 300g", "brand": "Elseve · L'Oréal Paris", "price": "R$ 24,60", "desc": "A máscara Collagen Lifter da Elseve (L'Oréal Paris), pote de 300 g: ficou entre as mais vendidas de toda a categoria Beleza do Mercado Livre em dezembro de 2026. O menor preço dos potes de máscara entre as marcas grandes.", "dose": "Pote de 300 g — entre as máscaras mais vendidas de Beleza do Mercado Livre em dez/2026.", "dura": "dura de 1 a 2 meses, conforme o uso", "url": "https://www.mercadolivre.com.br/loreal-paris-elseve-collagen-lifter-mascara-de-tratamento-condicionante-efeito-teia-para-resgate-de-massa-com-peptideos-de-colageno-reconstroi-a-fibra-e-da-volume-por-72h-300g/p/MLB64176719", "img": "", "need": "Máscara capilar"}, "rimel-maybelline-colossal": {"name": "Máscara de Cílios The Colossal Volum' Express", "brand": "Maybelline", "price": "R$ 35,01", "desc": "A The Colossal Volum' Express da Maybelline, a máscara amarela clássica de volume: uma das mais vendidas do país há uma década, nota 4,8 no Mercado Livre. O menor preço entre as máscaras de marca grande — troca recomendada a cada ~3 meses.", "dose": "Máscara lavável de volume — uma das mais vendidas do Mercado Livre.", "dura": "dura ~3 meses", "url": "https://www.mercadolivre.com.br/mascara-de-cilios-lavavel-longa-duracao-9x-mais-volume-e-definicao-nao-empelota-cor-preto-the-colossal-volum-express-maybelline-ny-8ml/p/MLB10632463", "img": "", "need": "Máscara de cílios"}, "rimel-maybelline-colossal-aprova": {"name": "Máscara de Cílios The Colossal à Prova d'Água", "brand": "Maybelline", "price": "R$ 69,90", "desc": "A versão à prova d'água da The Colossal da Maybelline: mesmo volume da clássica, com fixação para o dia inteiro. É a reserva da posição de qualidade das máscaras de cílios.", "dose": "Versão à prova d'água da Colossal. Reserva da posição: a Colossal waterproof.", "dura": "dura ~3 meses", "url": "https://www.mercadolivre.com.br/mascara-impermeavel-maybelline-colossal-para-cilios/p/MLB22144764", "img": "https://a-static.mlcdn.com.br/800x560/mascara-de-cilios-maybelline-the-colossal-volum-express-a-prova-d-agua/epocacosmeticos-integra/10037/a18ad9cc8ac45e5db097c9cc313c9591.jpg", "need": "Máscara de cílios"}, "protetor-nivea-fps50-200ml": {"name": "Protetor Solar SUN Protect & Hidrata FPS 50 200ml", "brand": "NIVEA", "price": "R$ 37,54", "desc": "O NIVEA SUN Protect & Hidrata FPS 50 no frasco de 200 ml: o protetor corporal mais avaliado do Mercado Livre (nota 4,9, quase 14 mil avaliações) e o menor preço dos 200 ml entre as marcas grandes.", "dose": "Frasco de 200 ml FPS 50 — o mais avaliado da comparação, nota 4,9.", "dura": "dura de 2 a 4 semanas de uso diário", "url": "https://www.mercadolivre.com.br/protetor-solar-nivea-sun-protect-hidrata-creme-fps-50-200ml/p/MLB17413375", "img": "", "need": "Protetor solar corporal"}, "protetor-neutrogena-fps50-200ml": {"name": "Protetor Solar Corporal Sun Fresh FPS 50 200ml", "brand": "Neutrogena", "price": "R$ 54,60", "desc": "A versão FPS 50 do Sun Fresh corporal da Neutrogena, frasco de 200 ml: mesma textura leve do FPS 70, proteção um degrau abaixo. É a reserva da posição de qualidade dos protetores de 200 ml.", "dose": "Versão FPS 50 do Sun Fresh, frasco de 200 ml. Reserva da posição de qualidade.", "dura": "dura de 2 a 4 semanas de uso diário", "url": "https://www.mercadolivre.com.br/neutrogena-sun-fresh-protetor-solar-fps-50-creme-200-ml/p/MLB16139137", "img": "", "need": "Protetor solar corporal"}, "bepantol-40g": {"name": "Bepantol Derma Creme Multirrestaurador 40g", "brand": "Bepantol · Bayer", "price": "R$ 28,17", "desc": "Bepantol Derma Creme Multirrestaurador (Bayer), bisnaga de 40 g: o clássico com dexpantenol para pele extrasseca — cotovelos, calcanhares, lábios e onde mais ressecar. Mesmo tamanho do top da categoria, por menos.", "dose": "O multirrestaurador clássico da Bayer para pele extrasseca — mesmo tamanho, preço menor.", "dura": "dura ~60 dias no uso diário", "url": "https://www.mercadolivre.com.br/bepantol-derma-hidratante-multirrestaurador-para-pele-seca-40g/p/MLB18391372", "img": "https://images.tcdn.com.br/img/img_prod/1221238/bepantol_derma_creme_hidratante_multirrestaurador_pele_extrasseca_40g_6665_1_5951c45793f0bcf6236d224f126db40e.jpg", "need": "Reparador de pele"}, "cicaplast-baume-b5": {"name": "Cicaplast Baume B5+ 40ml", "brand": "La Roche-Posay", "price": "R$ 75,82", "desc": "Cicaplast Baume B5+ da La Roche-Posay, bisnaga de 40 ml: o bálsamo multirreparador mais vendido da categoria, para pele sensibilizada, ressecada ou pós-procedimento. Textura de bálsamo, sem perfume — um pouco por aplicação rende muito; é o nº 1 em Beleza no Mercado Livre.", "dose": "O queridinho das peles sensíveis — nº 1 em Beleza no Mercado Livre.", "dura": "dura ~60 dias no uso diário", "url": "https://www.mercadolivre.com.br/creme-multirreparador-pele-sensivel-cicaplast-baume-b5-la-roche-posay-40ml/p/MLB24326256", "img": "https://product-data.raiadrogasil.io/images/5026266.webp", "need": "Reparador de pele"}, "sabonete-principia-gl01-200g": {"name": "Gel de Limpeza Facial GL-01 200g", "brand": "Principia", "price": "R$ 44,00", "desc": "O GL-01 da Principia, gel de limpeza facial de 200 g da marca brasileira de skincare direto ao consumidor: fórmula enxuta, sem perfume. É a reserva da posição de qualidade dos sabonetes faciais de 200.", "dose": "Gel de limpeza de 200 g. Reserva da posição: o GL-01 da Principia.", "dura": "dura ~2 meses", "url": "https://www.mercadolivre.com.br/principia-gel-de-limpeza-facial-gl-01-200g/up/MLBU3485699642", "img": "", "need": "Sabonete facial"}, "shampoo-clear-men-400ml": {"name": "Shampoo Anticaspa Ice Cool Menthol 400ml", "brand": "Clear Men", "price": "R$ 23,89", "desc": "O shampoo anticaspa Clear Men Ice Cool Menthol no frasco de 400 ml: a versão com mentol refrescante do anticaspa mais vendido do Mercado Livre — nota 4,9 e mais de 50 mil vendidos no anúncio ancorado, da loja oficial da Clear. Uso diário. É o mesmo tamanho do frasco da qualidade, por menos: a posição de melhor preço dos shampoos de 400 ml.", "dose": "Frasco de 400 ml da linha Ice Cool Menthol — o shampoo anticaspa mais vendido do Mercado Livre (nota 4,9, +50 mil vendidos no anúncio ancorado).", "dura": "dura de 30 a 60 dias, conforme o uso", "url": "https://www.mercadolivre.com.br/clear-men-shampoo-anticaspa-ice-cool-menthol-400ml/p/MLB24299741", "img": "https://qualidoc-plataforma.s3.us-east-2.amazonaws.com/attachments/620a7aaf-d8b9-465f-825e-770863972021.jpeg", "need": "Shampoo"}, "shampoo-pantene-400ml": {"name": "Shampoo Pro-V Hidratação 400ml", "brand": "Pantene", "price": "R$ 32,99", "desc": "O shampoo Pantene Pro-V Hidratação no frasco de 400 ml: a linha de shampoo mais vendida das farmácias brasileiras, para cabelos ressecados e com frizz. Um frasco dura de 1 a 2 meses de lavagens.", "dose": "Frasco de 400 ml da linha Pro-V Hidratação.", "dura": "dura de 30 a 60 dias, conforme o uso", "url": "https://www.mercadolivre.com.br/shampoo-pantene-pro-v-hidrataco-400ml/p/MLB19176510", "img": "", "need": "Shampoo"}, "kit-principia-fps40": {"name": "Kit Principia Hidratação e Proteção FPS 40", "brand": "Principia", "price": "R$ 68,89", "desc": "Kit Principia Hidratação e Proteção com FPS 40: a dupla essencial da marca — hidratante e protetor solar — por menos que o kit completo. Mesma proposta de fórmulas diretas e concentrações declaradas, no tamanho de entrada.", "dose": "A dupla essencial da Principia — hidratação e proteção — por menos que o kit completo.", "dura": "dura ~45 dias de rotina", "url": "https://www.mercadolivre.com.br/principia-kit-hidratacao-e-protecao-ch-01-ps-01-fps-40-todo-tipo-de-pele-dianoite/p/MLB54847208", "img": "https://product-data.raiadrogasil.io/images/16630531.webp", "need": "Skincare"}, "kit-principia-fps60": {"name": "Kit Principia Skincare com Protetor Solar FPS 60", "brand": "Principia", "price": "R$ 98,14", "desc": "Kit de skincare da Principia com protetor solar FPS 60: a rotina completa da marca brasileira de fórmulas diretas — limpeza, hidratação e proteção solar num kit só, com os ativos e concentrações declarados no rótulo de cada item.", "dose": "Limpeza, hidratação e proteção solar numa rotina só.", "dura": "dura ~45 dias de rotina", "url": "https://www.mercadolivre.com.br/kit-principia-para-rotina-de-skincare-pele-sensivel-com-protetor-solar-fps-60/p/MLB53618239", "img": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/1501333/Kits-138-03.png?v=639077106611030000", "need": "Skincare"}, "elseve-oleo-extraordinario": {"name": "Elseve Óleo Extraordinário 100ml", "brand": "L'Oréal Paris", "price": "R$ 31,99", "desc": "Elseve Óleo Extraordinário da L'Oréal Paris, frasco de 100 ml: óleo leve com flores preciosas, para usar antes da escova, como finalizador ou toque de brilho. Nota 4,9 e centenas de milhares de vendas — a posição de melhor preço dos óleos capilares.", "dose": "Nota 4,9 e centenas de milhares de vendas — barato que presta, do jeito que o mordomo gosta.", "dura": "dura ~90 dias", "url": "https://www.mercadolivre.com.br/elseve-oleo-extraordinario-nutricao-anti-frizz-100ml/p/MLB26080271", "img": "https://images.tcdn.com.br/img/img_prod/1288134/oleo_extraordinario_para_cabelos_100ml_elseve_53_4_31272fad01d228031cb4be1248f955dd.jpg", "need": "Óleo capilar"}, "oleo-wella-100ml": {"name": "Óleo Capilar Oil Reflections 100ml", "brand": "Wella Professionals", "price": "R$ 79,95", "desc": "Óleo Capilar Oil Reflections da Wella Professionals, frasco de 100 ml: o óleo de salão mais vendido do Mercado Livre, com óleos de macadâmia e abacate. Algumas gotas nas pontas, com o cabelo úmido ou seco — o frasco dura meses.", "dose": "O óleo de salão mais vendido do Mercado Livre — brilho de espelho sem pesar.", "dura": "dura ~90 dias", "url": "https://www.mercadolivre.com.br/oleo-capilar-oil-reflections-wella-100ml/p/MLB19314257", "img": "https://imgmarketplace.lojasrenner.com.br/20001/6679/7010706019281/7510712983501/1.jpeg", "need": "Óleo capilar"}, "amaciante-downy-3l": {"name": "Amaciante Concentrado Brisa de Verão 3L", "brand": "Downy", "price": "R$ 45,90", "desc": "O Downy Concentrado Brisa de Verão no galão de 3 litros, que rende 12 litros de amaciante comum segundo a marca: ficou entre os itens mais vendidos de Casa do Mercado Livre em dez/2026. Um galão cobre cerca de 3 meses de lavagens.", "dose": "Galão concentrado de 3 litros que rende 12 litros de amaciante comum, segundo a marca. Entre os mais vendidos de Casa do ML.", "dura": "dura ~3 meses de lavagens", "url": "https://www.mercadolivre.com.br/amaciante-downy-concentrado-brisa-de-verao-3l-rende-12l/p/MLB16086214", "img": "", "need": "Amaciante"}, "brilhante-5l": {"name": "Lava Roupas Líquido Brilhante Limpeza Total 5L", "brand": "Brilhante", "price": "R$ 32,99", "desc": "Lava-roupas líquido Brilhante Limpeza Total na embalagem econômica de 5 L: o mesmo Brilhante do galão de 3 L, em tamanho família e custo por litro menor. A posição de melhor preço dos 5 L.", "dose": "Embalagem econômica de 5L — o mesmo Brilhante, por bem menos que o Omo.", "dura": "rende 50 lavagens (~65 dias)", "url": "https://www.mercadolivre.com.br/lava-roupas-liquido-brilhante-limpeza-total-5-l-tira-manchas/p/MLB64254812", "img": "https://www.ofertinha.com.br/wp-content/uploads/2026/04/sdsvddbb.png", "need": "Lava-roupas"}, "omo-5l": {"name": "Lava Roupas Líquido Omo Lavagem Perfeita 5L", "brand": "Omo", "price": "R$ 52,99", "desc": "Lava-roupas líquido Omo Lavagem Perfeita no galão de 5 L — o tamanho intermediário da linha, para casas que lavam roupa toda semana e querem esquecer do sabão por um tempo. Vendido Full no Mercado Livre.", "dose": "O galão intermediário da linha Lavagem Perfeita, Full no Mercado Livre.", "dura": "rende ~50 lavagens (~65 dias)", "url": "https://www.mercadolivre.com.br/sabao-liquido-omo-lavagem-perfeita-lavagem-5l-galao/p/MLB18393205", "img": "https://phygital-files.mercafacil.com/catalogo/uploads/produto/lava_roupas_l_quido_omo_lavagem_perfeita_gal_o_5l_embalagem_econ_mica_fcd31abe-bcb1-4cec-8725-b265ac3e411a.png", "need": "Lava-roupas"}, "lava-tixan-7l": {"name": "Lava Roupas Líquido Tixan Ypê Primavera 7L", "brand": "Tixan Ypê", "price": "R$ 72,09", "desc": "Lava-roupas líquido Tixan Ypê Primavera, galão de 7 litros: rende até 116 lavagens segundo o rótulo e é um dos galões grandes mais vendidos do Mercado Livre. É a reserva da posição de melhor preço dos 7 litros.", "dose": "Galão de 7 litros. Reserva da posição: o Tixan Ypê Primavera, direto do anúncio do Mercado Livre.", "dura": "rende 90 lavagens (~90 dias)", "url": "https://www.mercadolivre.com.br/lava-roupas-liquido-tixan-ype-primavera-7-litros/p/MLB19466433", "img": "https://down-br.img.susercontent.com/file/sg-11134201-7rbmu-m5kda8wawnuoe6", "need": "Lava-roupas"}, "omo-lavanderia-7l": {"name": "Lava Roupas Líquido Omo Lavanderia Profissional 7L", "brand": "Omo", "price": "R$ 77,29", "desc": "Lava-roupas líquido Omo Lavanderia Profissional, galão de 7 L: a linha profissional do Omo, nº 1 em Casa no Mercado Livre. É o galão que a casa inteira usa — o maior tamanho da prateleira, com o menor custo por lavagem da linha Omo.", "dose": "Nº 1 em Casa no Mercado Livre — o galão que a casa inteira usa.", "dura": "rende 100 lavagens (~90 dias)", "url": "https://www.mercadolivre.com.br/lava-roupas-liquido-omo-lavanderia-profissional-lavagem-7-l/p/MLB17001072", "img": "https://edona.com.br/cdn/shop/collections/produtos-de-limpeza-179579.png?v=1769535844", "need": "Lava-roupas"}, "neve-supreme-24-rolos": {"name": "Papel Higiênico Neve Supreme Folha Tripla 24 Rolos", "brand": "Neve", "price": "R$ 34,90", "desc": "Papel higiênico Neve Supreme Folha Tripla, pacote com 24 rolos: a folha tripla macia que é referência da categoria. Pacote grande, para a casa não ficar sem — o lembrete do mordomo sai pela borda cedo justamente neste item.", "dose": "Folha tripla — o lembrete sai pela borda cedo para a casa nunca ficar sem.", "dura": "dura de 24 a 48 dias, conforme a casa", "url": "https://www.mercadolivre.com.br/papel-higienico-neve-supreme-folha-tripla-kit-com-24-rolos/p/MLB16084358", "img": "https://www.svicente.com.br/on/demandware.static/-/Sites-storefront-catalog-sv/default/dw4050322f/Produtos/655520-7891172433085-papel%20higienico%20neve%20folha%20tripla%20neutro%20supreme%2020mt%20leve%2024%20pague%2021-neve-3.jpg", "need": "Papel higiênico"}, "refil-ibbl-cz7": {"name": "Kit 2 Refil Protection CZ+7 para Purificador IBBL", "brand": "IBBL", "price": "R$ 120,99", "desc": "Kit com 2 refis Protection (o antigo CZ+7) da IBBL para purificadores da marca: filtragem com carvão ativado, troca recomendada a cada 6 meses por refil. É o mesmo kit de 2 refis da posição — a posição de melhor preço dos refis de purificador.", "dose": "Kit com 2 refis Protection (o antigo CZ+7) da IBBL — o mesmo kit de 2 refis do purificador, por menos que o kit Electrolux.", "dura": "o par dura ~12 meses", "url": "https://www.mercadolivre.com.br/ibbl-kit-2-refil-protection-antigo-modelo-cz7/p/MLB47440828", "img": "https://http2.mlstatic.com/D_NQ_NP_921096-MLA109557412040_042026-B.jpeg", "need": "Refil de purificador"}, "refil-electrolux-acqua-pure": {"name": "Kit 2 Refil de Água Acqua Pure Electrolux", "brand": "Electrolux", "price": "R$ 156,52", "desc": "Kit com 2 refis Acqua Pure originais da Electrolux, para os purificadores compatíveis da marca. A troca recomendada é a cada ~6 meses por refil — o par cobre o ano inteiro de água filtrada, sem adaptação nem gambiarra.", "dose": "Troca recomendada a cada ~6 meses por refil — o par cobre o ano.", "dura": "o par dura ~12 meses", "url": "https://www.mercadolivre.com.br/kit-2-refil-de-agua-acqua-pure-electrolux-pe12a-pe12b-pe12g-cor-marrom-claro/p/MLB44016982", "img": "https://http2.mlstatic.com/D_NQ_NP_764049-MLA114244626520_082026-F.jpg", "need": "Refil de purificador"}, "repelente-raid-refil-329ml": {"name": "Repelente Elétrico Líquido 45 Noites Refil 32,9ml", "brand": "Raid", "price": "R$ 21,99", "desc": "O refil líquido de 32,9 ml do Raid Elétrico 45 Noites: encaixa no aparelho da tomada e protege o quarto por 45 noites contra mosquitos, sem cheiro. É o refil de repelente mais vendido do país — e o relógio dele é exato: 45 noites.", "dose": "Refil líquido de 32,9 ml, compatível com os aparelhos elétricos Raid.", "dura": "dura 45 noites", "url": "https://www.mercadolivre.com.br/repelente-eletrico-liquido-raid-45-noites-refil-de-329-ml/p/MLB18400210", "img": "https://static.paodeacucar.com/img/uploads/1/301/33025301.png", "need": "Repelente e inseticida"}, "qboa-5l": {"name": "Água Sanitária Qboa Múltiplo Uso 5L", "brand": "Qboa", "price": "R$ 31,40", "desc": "Água sanitária Qboa Múltiplo Uso, galão de 5 L: a marca que virou sinônimo de água sanitária no Brasil, com bico direcionador para dosar sem respingar. Para a faxina pesada, o quintal e a lavanderia — o galão rende o mês inteiro.", "dose": "A marca sinônimo de água sanitária no Brasil, com bico direcionador.", "dura": "dura ~60 dias", "url": "https://www.mercadolivre.com.br/agua-sanitaria-qboa-5-l/p/MLB35155080", "img": "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/beirario/media/uploads/produtos/foto/bc95bac9293dafile.png", "need": "Água sanitária"}, "antipulgas-frontline-topspot-1-10kg": {"name": "Frontline TopSpot Cães 1–10kg 1 pipeta", "brand": "Frontline · Boehringer Ingelheim", "price": "R$ 39,99", "desc": "O Frontline TopSpot para cães de 1 a 10 kg, caixa com 1 pipeta: a versão de entrada da linha Frontline para cães pequenos, com a mesma proteção mensal contra pulgas e carrapatos. Reaplicação a cada 30 dias.", "dose": "Pipeta única para cães de 1 a 10 kg, aplicada na nuca.", "dura": "protege por 30 dias — reaplicar todo mês", "url": "https://www.mercadolivre.com.br/frontline-topspot-1-pipeta-antipulgas-para-caes-de-1-a-10-kg/up/MLBU3704458247", "img": "", "need": "Antipulgas"}, "antipulgas-frontline-plus-10-20kg": {"name": "Frontline Plus Cães 10–20kg 1 pipeta", "brand": "Frontline · Boehringer Ingelheim", "price": "R$ 47,02", "desc": "O Frontline Plus para cães de 10 a 20 kg, caixa com 1 pipeta: o antipulgas tópico original, aplicado na nuca, protege por 30 dias contra pulgas e carrapatos. É o produto de recompra mensal mais clássico do mundo pet — acabou o mês, reaplica.", "dose": "Pipeta única para cães de 10 a 20 kg, aplicada na nuca.", "dura": "protege por 30 dias — reaplicar todo mês", "url": "https://www.mercadolivre.com.br/frontline-plus-pipeta-antipulgas-carrapatos-10-a-20kg/up/MLBU3756069904", "img": "", "need": "Antipulgas"}, "areia-bento-4kg": {"name": "Areia Higiênica Bento 4kg", "brand": "Bento", "price": "R$ 24,39", "desc": "Areia higiênica Bento, pacote de 4 kg: areia mineral de uso diário, a opção econômica para a caixa do gato. É a reserva da posição de melhor preço dos 4 kg.", "dose": "Pacote de 4kg. Reserva da posição: a areia higiênica da Bento.", "dura": "dura ~30 dias para um gato", "url": "https://www.mercadolivre.com.br/p/MLB69613562", "img": "https://assets.pechinchou.com.br/media/img/products/real/f5cf5768-91b3-4eac-9baa-d8cfcced4ae2_TimMkYR_5f1fa5f.webp", "need": "Areia de gato"}, "areia-vivaverde-4kg": {"name": "Areia Viva Verde Grãos Finos 4kg", "brand": "Viva Verde", "price": "R$ 62,90", "desc": "Areia Viva Verde Grãos Finos, pacote de 4 kg: areia biodegradável feita de plantas (milho e mandioca), forma torrões firmes e pode ir ao vaso sanitário aos poucos, conforme o fabricante. É a reserva da posição de qualidade dos 4 kg.", "dose": "Pacote de 4kg de grãos finos. Reserva da posição: a areia biodegradável da Viva Verde.", "dura": "dura ~30 dias para um gato", "url": "https://www.mercadolivre.com.br/p/MLB45481717", "img": "https://d25qvdyh5ydvzo.cloudfront.net/7gnpcaq7wa1it0al7xtsvtufhsn3", "need": "Areia de gato"}, "petisco-pedigree-biscrok-500g": {"name": "Biscrok Raças Grandes Leite 500g", "brand": "Pedigree", "price": "R$ 25,80", "desc": "O Biscrok da Pedigree no pouch de 500 g, biscoitos crocantes sabor leite para cães adultos de raças grandes, com cálcio e ômega 6. É o petisco seco mais conhecido do Brasil no tamanho de 500 g — o mesmo tamanho do bifinho da posição de qualidade, por menos dinheiro.", "dose": "Pouch de 500 g de biscoitos crocantes sabor leite para cães adultos de raças grandes.", "dura": "dura de 3 a 4 semanas", "url": "https://www.mercadolivre.com.br/petisco-para-caes-adultos-racas-grandes-leite-pedigree-biscrok-pouch-500g/p/MLB16197302", "img": "https://http2.mlstatic.com/D_NQ_NP_655031-MLU74110449666_012024-O.webp", "need": "Petiscos"}, "petisco-keldog-500g": {"name": "Bifinho Keldog 500g", "brand": "Keldog · Kelco", "price": "R$ 28,96", "desc": "O bifinho Keldog da Kelco, pacote de 500 g de petiscos macios sabor carne: a marca especializada em petiscos mais vendida do país. Com 2 a 3 bifinhos por dia, o pacote dura de 3 a 4 semanas.", "dose": "Pacote de 500 g de bifinhos macios sabor carne.", "dura": "dura de 3 a 4 semanas", "url": "https://www.mercadolivre.com.br/p/MLB32008004", "img": "", "need": "Petiscos"}, "racao-granplus-101": {"name": "Ração GranPlus Menu Gato Castrado Carne e Arroz 10,1kg", "brand": "GranPlus · Affinity", "price": "R$ 138,90", "desc": "Ração GranPlus Menu para gatos castrados, carne e arroz, no saco de 10,1 kg — o formato grande da Affinity na posição de melhor preço. Rende cerca de 50 dias para um gato adulto, menos por quilo que qualquer pacote menor.", "dose": "Estimativa pela porção diária média de um gato adulto — o sacão econômico que presta.", "dura": "dura ~50 dias para um gato adulto", "url": "https://www.mercadolivre.com.br/alimento-gran-plus-menu-castrados-para-gato-adulto-sabor-carne-y-arroz-de-101-kg/p/MLB10628109", "img": "https://www.zebupetcenter.com.br/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/1/3/13746_colocar_no_site.png", "need": "Ração de gato"}, "racao-golden-gato-castrado": {"name": "Ração Golden Gato Castrado 10,1kg", "brand": "Golden · PremieRpet", "price": "R$ 164,00", "desc": "O sacão de 10,1 kg da Ração Golden para gatos castrados — o formato de estoque da linha PremieRpet, para quem tem mais de um gato ou quer esquecer da ração por um bom tempo. Pela porção média de um gato adulto, rende cerca de 50 dias.", "dose": "Estimativa pela porção diária média de um gato adulto.", "dura": "dura ~50 dias para um gato adulto", "url": "https://www.mercadolivre.com.br/racao-golden-gato-castrado-adulto-sabor-frango-101kg/p/MLB10190738", "img": "https://cdn.awsli.com.br/800x800/2800/2800651/produto/345482192/racao_golden_para_gatos_castrados_frango_10_1_kg_920_1_1d321c4d23403a35dfbca1ffc-4ibggxde43.webp", "need": "Ração de gato"}, "sache-royalcanin-12un": {"name": "Sachê Gatos Castrados Caixa 12 × 85g", "brand": "Royal Canin", "price": "R$ 85,99", "desc": "O sachê para gatos castrados da Royal Canin, caixa com 12 unidades de 85 g: a linha úmida premium formulada para o metabolismo do gato castrado. A um sachê por dia, a caixa dura cerca de 12 dias.", "dose": "Caixa com 12 sachês de 85 g para gatos castrados.", "dura": "dura ~12 dias (1 sachê por dia)", "url": "https://www.mercadolivre.com.br/royal-canin-sache-sterilised-pedacos-gatos-castrados-85g-caixa-c-12un/p/MLB39867925", "img": "https://http2.mlstatic.com/D_Q_NP_2X_994048-MLA99447642878_112025-V.jpeg", "need": "Sachês para gatos"}, "shampoo-pet-sanol-500ml": {"name": "Shampoo Sanol Dog Neutro Camomila 500ml", "brand": "Sanol Dog", "price": "R$ 19,29", "desc": "O shampoo Sanol Dog Neutro, frasco de 500 ml: o shampoo pet popular mais vendido do Brasil, para cães e gatos de todos os portes. O menor preço dos 500 ml entre as marcas conhecidas — dura de 1 a 2 meses de banhos semanais.", "dose": "Frasco de 500 ml neutro, fragrância camomila, para cães.", "dura": "dura de 1 a 2 meses de banhos", "url": "https://www.mercadolivre.com.br/shampoo-neutro-sanol-dog-500ml-fragrncia-camomila/p/MLB26668347", "img": "", "need": "Shampoo pet"}, "shampoo-pet-beeps-500ml": {"name": "Shampoo Beeps Neutro Maçã Verde 500ml", "brand": "Pet Society", "price": "R$ 34,84", "desc": "O shampoo Beeps da Pet Society, frasco de 500 ml: a linha de banho premium dos pet shops, com fragrâncias de longa duração para cães e gatos. Com banho semanal, o frasco dura de 1 a 2 meses.", "dose": "Frasco de 500 ml para cães e gatos.", "dura": "dura de 1 a 2 meses de banhos", "url": "https://www.mercadolivre.com.br/shampoo-neutro-pet-society-beeps-maca-verde-caes-gatos-500ml/p/MLB28211053", "img": "https://cdn.awsli.com.br/2500x2500/2654/2654492/produto/400577579/116592-vx0jr32y7d.png", "need": "Shampoo pet"}, "tapete-higienico-50un": {"name": "Tapete Higiênico para Cachorro 50 Unidades 60x55cm", "brand": "Standard", "price": "R$ 46,69", "desc": "Tapete higiênico Standard para cachorro, pacote com 50 unidades de 60 × 55 cm — o tamanho generoso, para cães maiores ou para trocar com menos frequência. Estimativa de 1 a 2 tapetes por dia; o pacote rende de 25 a 50 dias.", "dose": "Estimativa de 1 a 2 tapetes por dia; o lembrete sai pela borda cedo.", "dura": "dura de 25 a 50 dias, conforme o uso", "url": "https://www.mercadolivre.com.br/p/MLB28131416", "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m72ftu49x99se0.webp", "need": "Tapete higiênico"}, "bcaa-blackskull-100tabs": {"name": "BCAA 2400 100 Tabletes", "brand": "Black Skull USA", "price": "R$ 44,99", "desc": "O BCAA 2400 da Black Skull USA, linha Caveira Preta, no pote com 100 tabletes: leucina, isoleucina e valina na proporção 2:1:1, 2.400 mg por porção. Na dose do rótulo (4 tabletes por dia), o pote dura cerca de 25 dias — o mesmo tamanho do pote da Max Titanium, por menos dinheiro.", "dose": "Dose do rótulo: 4 tabletes por dia. Nota 4,7 e mais de 10 mil vendidos no Mercado Livre.", "dura": "dura ~25 dias", "url": "https://www.mercadolivre.com.br/bcaa-2400-caveira-preta-100-tabs-black-skull-sabor-sem-sabor/p/MLB24160899", "img": "https://http2.mlstatic.com/D_NQ_NP_630029-MLB52689349491_122022-O.jpg", "need": "BCAA"}, "bcaa-max-100caps": {"name": "BCAA 2400 100 cápsulas", "brand": "Max Titanium", "price": "R$ 56,89", "desc": "O BCAA 2400 da Max Titanium em pote de 100 cápsulas: leucina, isoleucina e valina na proporção clássica 2:1:1, em cápsulas práticas de carregar na mochila do treino. Na dose do rótulo (4 por dia), o pote dura cerca de 25 dias.", "dose": "Dose do rótulo: 4 cápsulas por dia (2 antes e 2 depois do treino).", "dura": "dura ~25 dias", "url": "https://www.mercadolivre.com.br/bcaa-2400-pote-com-100-capsulas-max-titanium/p/MLB18734045", "img": "", "need": "BCAA"}, "colageno-sanavita-300g": {"name": "Colágeno Skin Body 300g Neutro", "brand": "Sanavita", "price": "R$ 54,00", "desc": "O colágeno hidrolisado da Sanavita na lata de 300 g, sabor neutro: a Sanavita é a marca pioneira de colágeno em pó no Brasil. Dose de 10 g por dia, cerca de 30 dias por lata. É a posição de melhor preço dos 300 g — o menor preço por grama entre os colágenos de marca conhecida.", "dose": "Dose do rótulo: 10 g por dia. O colágeno em lata da Sanavita — o 300g mais em conta entre as marcas que prestam.", "dura": "dura ~30 dias", "url": "https://www.mercadolivre.com.br/colageno-skin-body-neutro-300g-sanavita/up/MLBU4695298573", "img": "", "need": "Colágeno"}, "colageno-nutrify-300g": {"name": "Collagen Renew Verisol 300g Limão", "brand": "Nutrify", "price": "R$ 67,41", "desc": "O Collagen Renew da Nutrify sabor limão, pote de 300 g de colágeno em pó com peptídeos Verisol — a matéria-prima alemã mais conhecida da categoria, no sabor do anúncio ancorado. Dose de 10 g por dia em água ou suco; o pote dura cerca de 30 dias.", "dose": "Dose do rótulo: 10 g por dia, dissolvido em água ou suco.", "dura": "dura ~30 dias", "url": "https://www.mercadolivre.com.br/colageno-hidrolisado-nutrify-collagen-renew-sabor-limao-de-300g/p/MLB19549149", "img": "", "need": "Colágeno"}, "creatina-growth-250g": {"name": "Creatina Monohidratada 250g", "brand": "Growth Supplements", "price": "R$ 34,90", "desc": "Creatina monohidratada em pó da Growth, sem sabor, no pote de 250 g. É o formato de entrada da marca: rende de 50 a 83 dias na dose do rótulo (3 a 5 g por dia, um medidor diluído em água ou na bebida de sua preferência). Pó fino, mistura fácil e some na bebida.", "dose": "Dose do rótulo: 3 a 5 g por dia — o lembrete sai pela borda cedo, aos 50 dias.", "dura": "dura de 50 a 83 dias", "url": "https://www.mercadolivre.com.br/growth-supplements-creatina-monohidratada-100-pura-po-250g/p/MLB19603205", "img": "https://ishikistore.jp/wp-content/uploads/2026/04/1C80637A-B189-4813-85F4-EE79EF83025F-768x768.jpeg", "need": "Creatina"}, "creatina-max-creapure-250g": {"name": "Creatina Creapure 250g", "brand": "Max Titanium", "price": "R$ 124,15", "desc": "Creatina da Max Titanium feita com matéria-prima Creapure, a creatina alemã de alta pureza, no pote de 250 g. Monohidratada e micronizada, sem sabor, dose de 3 a 5 g por dia (rende de 50 a 83 dias). É a posição de qualidade dos 250 g — a matéria-prima premium da categoria.", "dose": "Dose do rótulo: 3 a 5 g por dia. Titular da qualidade dos 250g desde 27/12/2026: creatina Creapure alemã, a matéria-prima premium da categoria.", "dura": "dura de 50 a 83 dias", "url": "https://www.mercadolivre.com.br/creatina-250g-creatina-creapure-max-titanium-ganho-de-forca-premium/p/MLB36183514", "img": "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/gsn/media/uploads/produtos/foto/hnezslet/crea-max-250g.jpg", "need": "Creatina"}, "creatina-darklab-500g": {"name": "Creatina Pure Creatine 500g", "brand": "Dark Lab", "price": "R$ 49,90", "desc": "Creatina Pure Creatine da Dark Lab no pote de 500 g: monohidratada, em pó sem sabor, dose de 3 a 5 g por dia (rende de 100 a 166 dias). A Dark Lab é a marca custo-benefício mais vendida da categoria — este é o 500 g dela, direto da loja oficial.", "dose": "Dose do rótulo: 3 a 5 g por dia — o melhor custo-benefício dos 500g que prestam.", "dura": "dura de 100 a 166 dias", "url": "https://www.mercadolivre.com.br/creatina-dark-lab-premium-pure-em-po-sem-sabor-x-500g/p/MLB26796581", "img": "https://cdn.anuncy.com/9b/9b68e10fcea35e5410d64c47597f473d/medium.jpg", "need": "Creatina"}, "creatina-growth-500g": {"name": "Creatina Monohidratada 500g Pouch", "brand": "Growth Supplements", "price": "R$ 64,90", "desc": "O pouch de 500 g da creatina monohidratada Growth — a embalagem flexível (refil) da loja oficial, o dobro do pote de entrada, para quem já tomou e aprovou. Sem sabor, em pó, na dose de 3 a 5 g por dia rende de 100 a 166 dias. É o pouch verde e preto da loja oficial — a mesma embalagem que o anúncio do Mercado Livre mostra.", "dose": "Dose do rótulo: 3 a 5 g por dia — o lembrete sai pela borda cedo, aos 100 dias.", "dura": "dura de 100 a 166 dias", "url": "https://www.mercadolivre.com.br/creatina-monohidratada-500g-pouch-growth-supplements/up/MLBU5177324326", "img": "https://paguemenoss.shop/manus-storage/product-images/creatina-monohidratada-500g-pouch-growth-supplements-3eb06cc0c6de2b32a678-c6c22765-a927-41c9-9721-d260fbee92d1_007aa5fb.png", "need": "Creatina"}, "creatina-darklab-1kg": {"name": "Creatina Monohidratada 1kg 100% Pura", "brand": "Dark Lab", "price": "R$ 78,90", "desc": "O pacote de 1 kg da creatina monohidratada 100% pura da Dark Lab — o tamanho família da marca, com nota 4,9 e mais de 500 mil avaliações no Mercado Livre. Em pó sem sabor, dose de 5 g por dia, rende cerca de 200 dias. É o menor preço por grama da creatina que presta.", "dose": "Dose do rótulo: 5 g por dia. Nota 4,9 com mais de 500 mil avaliações no Mercado Livre.", "dura": "dura até ~200 dias", "url": "https://www.mercadolivre.com.br/creatina-monohidratada-1kg-100-pura-dark-lab/p/MLB25929487", "img": "https://melhoron.com.br/uploads/products/melhores-creatinas/2-3-013d7923489bd1dc.webp", "need": "Creatina"}, "creatina-growth-1kg": {"name": "Creatina Monohidratada 1kg (kit 4 × 250g)", "brand": "Growth Supplements", "price": "R$ 147,26", "desc": "Kit da Growth com 4 potes de 250 g de creatina monohidratada, somando 1 kg — o formato grande da marca, vendido pela loja oficial. Sem sabor, dose de 3 a 5 g por dia; o kit rende cerca de 200 dias. É a posição de qualidade do 1 kg.", "dose": "Dose do rótulo: 3 a 5 g por dia. Titular da qualidade do 1kg desde 27/12/2026: o formato 1kg da Growth, em kit de 4 potes de 250g da loja oficial — foto fiel do kit obtida (imagem principal da oferta do kit no Promobit: os 4 potes de 250g com o selo do kit).", "dura": "dura até ~200 dias", "url": "https://www.mercadolivre.com.br/kit-creatina-monohidratada-1kg-growth-supplements/up/MLBU5969176125", "img": "https://i.promobit.com.br/static/p/168/166781776217533850717784131075.png", "need": "Creatina"}, "glutamina-darklab-300g": {"name": "L-Glutamine 300g", "brand": "Dark Lab", "price": "R$ 39,90", "desc": "A L-Glutamine da Dark Lab no pote de 300 g: glutamina pura em pó, sem sabor, dose de 5 g por dia rendendo cerca de 60 dias. É o menor custo por dose entre os potes de 300 g das marcas grandes.", "dose": "Dose do rótulo: 5 g por dia — o menor custo por dose dos potes de 300 g.", "dura": "dura ~60 dias", "url": "https://www.mercadolivre.com.br/p/MLB19481867", "img": "", "need": "Glutamina"}, "glutamina-max-300g": {"name": "L-Glutamina 100% Pura 300g", "brand": "Max Titanium", "price": "R$ 76,99", "desc": "A L-Glutamina 100% pura da Max Titanium no pote de 300 g: pó sem sabor, dose de 5 g por dia em água ou suco. O pote rende cerca de 60 dias — dois meses por compra.", "dose": "Dose do rótulo: 5 g por dia, em água ou suco.", "dura": "dura ~60 dias", "url": "https://www.mercadolivre.com.br/p/MLB6099982", "img": "", "need": "Glutamina"}, "hipercalorico-max-vitamina-14kg": {"name": "Mass Titanium 17500 1,4kg Vitamina de Frutas", "brand": "Max Titanium", "price": "R$ 59,00", "desc": "O Mass Titanium 17500 da Max Titanium no pacote de 1,4 kg, sabor Vitamina de Frutas: o mesmo hipercalórico do pacote de Chocolate — dose de 160 g por shake, 17 g de proteína e 604 kcal por porção, com albumina, whey concentrada e colágeno hidrolisado. É o anúncio mais em conta do Mercado Livre neste tamanho: a posição de melhor preço dos 1,4 kg — mesma quantidade, menos dinheiro.", "dose": "Dose do rótulo: 160 g por shake, com 17 g de proteína e 604 kcal por porção. É o mesmo Mass Titanium 17500 de 1,4 kg no sabor Vitamina de Frutas — pelo filtro de menor preço do Mercado Livre, o anúncio mais em conta do mesmo tamanho: mesma quantidade, menos dinheiro.", "dura": "rende ~9 doses (cerca de 9 dias)", "url": "https://www.mercadolivre.com.br/hipercalorico-mass-titanium-14kg-sabor-vitamina-de-frutas/p/MLB18724963", "img": "https://imgprd.martinsatacado.com.br/catalogoimg/281063/01_281063_01.jpg?v=080820241233&ims=1500x", "need": "Hipercalórico"}, "hipercalorico-max-14kg": {"name": "Mass Titanium 17500 1,4kg Chocolate", "brand": "Max Titanium", "price": "R$ 61,39", "desc": "O Mass Titanium 17500 da Max Titanium no pacote de 1,4 kg: hipercalórico com 17500 de nome e dose generosa de 160 g por shake, misturando carboidrato e proteína para quem não bate a meta calórica só com comida. Rende cerca de 9 shakes — é o pacote de entrada da linha mais vendida da categoria.", "dose": "Dose do rótulo: 160 g por shake. Foi o hipercalórico mais vendido do Mercado Livre em dez/2026, com mais de 10 mil vendas.", "dura": "rende ~9 doses (cerca de 9 dias)", "url": "https://www.mercadolivre.com.br/hipercalorico-max-titanium-mass-titanium-17500-chocolate-14-kg-para-energia-e-ganho-muscular/p/MLB18724961", "img": "https://m.media-amazon.com/images/I/514N74mO9DL._SS800_.jpg", "need": "Hipercalórico"}, "magnesio-inositol-bodyaction": {"name": "Magnésio & Inositol 210g Sabor Maracujá", "brand": "Bodyaction Nutri Science", "price": "R$ 43,00", "desc": "Magnésio & Inositol da Bodyaction Nutri Science sabor maracujá, em pó, pote de 210 g — o sabor do anúncio ancorado no Mercado Livre. Dose do rótulo: 1 porção por dia, à noite, diluída em água. É o 210 g mais barato do Mercado Livre entre os que prestam — por isso ocupa a posição de melhor preço desta necessidade.", "dose": "Dose do rótulo: 1 porção por dia, com taurina e melatonina.", "dura": "rende 30 doses (~30 dias)", "url": "https://www.mercadolivre.com.br/mineralvitamina-bodyaction-nutri-science-magnesio-e-inositol-taurina-melatonina-210g-em-po-sabor-maracuja-x-210g/p/MLB35959035", "img": "https://promosuteis.com.br/uploads/c22700d52298cd5393bb87fc185f4283.png", "need": "Magnésio & Inositol"}, "magnesio-inositol-purafor-210g": {"name": "Magnésio & Inositol 210g", "brand": "Purafor", "price": "R$ 54,40", "desc": "Magnésio com inositol em pó da Purafor, pote de 210 g — o mesmo formato dos titulares desta prateleira: rende cerca de 30 doses na porção do rótulo. É a reserva da posição de qualidade dos 210 g.", "dose": "Dose do rótulo: 1 porção por dia. Reserva da posição: o Magnésio & Inositol de 210g da Purafor.", "dura": "rende 30 doses (~30 dias)", "url": "https://www.mercadolivre.com.br/suplemento-magnesio-e-inositol-210g-purafor-noite-marcacuja/p/MLB65902732", "img": "https://cdn.awsli.com.br/800x800/2296/2296007/produto/389973157/df3ce3803e70f9efd635de829d50261e-eu07crc6al.jpg", "need": "Magnésio & Inositol"}, "pretreino-blackskull-bope-300g": {"name": "Pré-Treino BOPE 300g Frutas Vermelhas", "brand": "Black Skull USA", "price": "R$ 44,52", "desc": "O BOPE da Black Skull no pote de 300 g: pré-treino com cafeína e beta-alanina na dose de 10 g, rende 30 treinos. É a opção de entrada da Black Skull — o menor preço dos 300 g entre as marcas grandes da categoria.", "dose": "Dose do rótulo: 10 g antes do treino.", "dura": "rende 30 doses (~30 treinos)", "url": "https://www.mercadolivre.com.br/pre-treino-bope-300g-sabor-frutas-vermelhas-black-skull/p/MLB18476534", "img": "", "need": "Pré-treino"}, "pretreino-max-horus-300g": {"name": "Pré-Treino Hórus 300g", "brand": "Max Titanium", "price": "R$ 64,19", "desc": "O Hórus da Max Titanium, pote de 300 g: o pré-treino mais vendido do Mercado Livre (mais de 50 mil unidades), com cafeína, beta-alanina e taurina na dose de 10 g antes do treino. Rende 30 doses — um mês de treino por pote.", "dose": "Dose do rótulo: 10 g antes do treino. Mais de 50 mil vendidos no Mercado Livre.", "dura": "rende 30 doses (~30 treinos)", "url": "https://www.mercadolivre.com.br/p/MLB31005509", "img": "", "need": "Pré-treino"}, "psyllium-pedemaisgrao-500g": {"name": "Psyllium Puro Premium 500g", "brand": "Pede Mais Grão", "price": "R$ 19,90", "desc": "Psyllium puro da Pede Mais Grão no pacote de 500 g: a mesma fibra de Plantago ovata, vendida por cerealista — o menor preço dos pacotes de 500 g no Mercado Livre. Uso usual de 10 g por dia rende cerca de 50 dias.", "dose": "Dose usual: 10 g por dia, em água ou suco, sempre com bastante líquido.", "dura": "dura ~50 dias", "url": "https://www.mercadolivre.com.br/psyllium-puro-em-po-fibras-500g-premium-natural-concentrado/up/MLBU3850337118", "img": "https://http2.mlstatic.com/D_NQ_NP_637633-MLA82208200743_022025-O.webp", "need": "Psyllium e fibras"}, "psyllium-naturalvitta-500g": {"name": "Psyllium 100% Puro 500g", "brand": "Natural Vitta", "price": "R$ 27,90", "desc": "Psyllium 100% puro da Natural Vitta no pacote de 500 g: a fibra da casca da semente de Plantago ovata, sem adição de açúcar nem aromatizante. Uso usual: 10 g por dia em água ou suco, com bastante líquido — o pacote dura cerca de 50 dias.", "dose": "Dose usual: 10 g por dia, em água ou suco, sempre com bastante líquido.", "dura": "dura ~50 dias", "url": "https://www.mercadolivre.com.br/psyllium-100-puro-natural-500g/up/MLBU736342360", "img": "", "need": "Psyllium e fibras"}, "termogenico-max-fireblack-60caps": {"name": "Fire Black 60 cápsulas", "brand": "Max Titanium", "price": "R$ 36,90", "desc": "O Fire Black da Max Titanium, pote de 60 cápsulas de termogênico com cafeína, dose de 2 por dia. Um dos mais vendidos da categoria (cerca de 50 mil unidades no Mercado Livre) e o menor preço dos 60 cápsulas entre as marcas grandes.", "dose": "Dose do rótulo: 2 cápsulas por dia. Cerca de 50 mil unidades vendidas no Mercado Livre.", "dura": "dura ~30 dias", "url": "https://www.mercadolivre.com.br/fire-black-60-capsulas-cafeina-100-pura-termogenico-max-titanium-sabor-sem-sabor/p/MLB29432022", "img": "", "need": "Termogênico"}, "vitaminad-growth-120caps": {"name": "Vitamina D Ultra 2000UI 120 cápsulas", "brand": "Growth Supplements", "price": "R$ 39,36", "desc": "Vitamina D Ultra de 2000 UI da Growth Supplements, pote de 120 cápsulas: 1 por dia, cerca de 4 meses por pote. É a D3 da loja oficial da Growth — o mesmo tamanho da posição de qualidade, por menos dinheiro.", "dose": "Dose do rótulo: 1 cápsula por dia. A D3 da loja oficial da Growth — mesmo tamanho, preço menor.", "dura": "dura ~120 dias", "url": "https://www.mercadolivre.com.br/vitamina-d-ultra-120-caps-growth-supplements-sem-sabor/p/MLB73071892", "img": "https://http2.mlstatic.com/D_NQ_NP_638203-MLB50045240547_052022-O.webp", "need": "Vitamina D"}, "vitaminad-nutrify-120caps": {"name": "Vitamina D3 2000UI 120 cápsulas", "brand": "Nutrify", "price": "R$ 43,58", "desc": "Vitamina D3 de 2000 UI da Nutrify em pote de 120 cápsulas moles: na dose de 1 por dia, são cerca de 4 meses por pote — o formato de melhor rendimento da categoria, de uma das marcas premium nacionais.", "dose": "Dose do rótulo: 1 cápsula por dia.", "dura": "dura ~120 dias", "url": "https://www.mercadolivre.com.br/vitamina-d3-2000ui-120-capsulas-nutrify/p/MLB25683624", "img": "", "need": "Vitamina D"}, "whey-dux-450g": {"name": "Whey Protein Concentrado 450g Chocolate Branco", "brand": "Dux Nutrition", "price": "R$ 103,78", "desc": "Whey protein concentrado da Dux no pote de 450 g, com 20 g de proteína por porção — rende 15 doses. A Dux é a linha premium nacional de whey: rótulo limpo, sem espessantes pesados, e sabores pensados para tomar todo dia, com água ou leite.", "dose": "Dose do rótulo: 1 porção por dia — 20 g de proteína por dose.", "dura": "rende 15 doses (~15 dias)", "url": "https://www.mercadolivre.com.br/whey-protein-concentrado-pote-450g-dux-nutrition-sabor-chocolate-branco/p/MLB33979204", "img": "https://down-br.img.susercontent.com/file/sg-11134201-22110-f6scolo1v9jv7c", "need": "Whey"}, "whey-soldiers-900g": {"name": "Whey Core 70% 900g Chocolate", "brand": "Soldiers Nutrition", "price": "R$ 78,90", "desc": "Whey Core 70% da Soldiers Nutrition no pouch de 900 g: 21 g de proteína por dose de 30 g, 30 doses por embalagem, matéria-prima importada. É a reserva da posição de melhor preço dos 900 g — o whey econômico da Soldiers, nota 4,7 com mais de 10 mil vendidos.", "dose": "Dose do rótulo: 1 porção por dia — 21 g de proteína por dose. Reserva da posição: o Core 70% da Soldiers no Mercado Livre.", "dura": "rende 30 doses (~30 dias)", "url": "https://www.mercadolivre.com.br/whey-core-70-proteina-concentrada-chocolate-900g-30-doses/p/MLB74125006", "img": "https://imgcentauro-a.akamaihd.net/1024x1024/M194AE0UA1.jpg", "need": "Whey"}, "whey-max-900g": {"name": "Whey 100% 900g Sabor Leite", "brand": "Max Titanium", "price": "R$ 169,50", "desc": "Whey 100% da Max Titanium no pote de 900 g — o tamanho padrão de quem toma whey todo dia, com cerca de 30 doses de 1 porção. Proteína concentrada do soro do leite, para misturar com água ou leite no pós-treino ou no lanche.", "dose": "Dose do rótulo: 1 porção por dia.", "dura": "dura ~30 dias", "url": "https://www.mercadolivre.com.br/whey-protein-concentrado-100-max-titanium-900g-sabor-leite/p/MLB65564406", "img": "https://lojamaxtitanium.vtexassets.com/arquivos/ids/162007-3840-0/LEITE-1.jpg?v=639102206357900000", "need": "Whey"}, "whey-growth-basic-1kg": {"name": "Basic Whey 1kg Chocolate", "brand": "Growth Supplements", "price": "R$ 69,99", "desc": "Basic Whey da Growth no pouch de 1 kg: a linha econômica da marca, nº 5 entre os mais vendidos de Esportes do Mercado Livre. Whey concentrado para o dia a dia, em embalagem pouch que rende cerca de 33 doses — o 1 kg de melhor preço da casa.", "dose": "Dose do rótulo: 1 porção por dia — a linha econômica da Growth, nº 5 entre os mais vendidos de Esportes no Mercado Livre.", "dura": "dura ~30 dias", "url": "https://www.mercadolivre.com.br/proteina-growth-supplements-basic-whey-em-po-sabor-chocolate-x-1kg/p/MLB18725403", "img": "https://www.ofertinha.com.br/wp-content/uploads/2025/12/vassd266-1536x1300.png", "need": "Whey"}, "whey-max-titanium-1kg": {"name": "Whey Pro Concentrado 1kg Morango", "brand": "Max Titanium", "price": "R$ 99,90", "desc": "Whey Pro concentrado da Max Titanium no pacote de 1 kg, o maior tamanho da linha. Para quem já consome whey diariamente e quer o pote grande da marca mais tradicional do Brasil, com cerca de 33 doses por pacote.", "dose": "Dose do rótulo: 1 porção por dia.", "dura": "dura ~30 dias", "url": "https://www.mercadolivre.com.br/proteina-max-titanium-whey-pro-concetrado-em-po-sabor-morango-x-1kg/p/MLB6087971", "img": "https://d1jgmae0hcnr1i.cloudfront.net/Custom/Content/Products/10/20/102065_max-titanium-whey-pro-1kg-morango-p115466_m1_638295245467650264.webp", "need": "Whey"}};
+function abrirProduto(slug){
+  const p = PRODUTOS[slug]; if(!p) return;
+  document.getElementById('modal-conteudo').innerHTML =
+    (p.img ? '<img src="'+p.img+'" alt="">' : '') +
+    '<h3 style="color:var(--ouro);margin:10px 0 2px">'+p.name+'</h3>' +
+    '<p style="text-align:center;color:var(--suave)">'+p.brand+' · '+p.need+'</p>' +
+    '<p class="preco" style="text-align:center">'+p.price+'</p>' +
+    '<p>'+p.desc+'</p>' +
+    (p.dose ? '<p><i>'+p.dose+'</i></p>' : '') +
+    (p.dura ? '<p>Duração: '+p.dura+'</p>' : '') +
+    '<a class="comprar" href="'+p.url+'" target="_blank" rel="noopener">Comprar no Mercado Livre</a>';
+  document.getElementById('modal').classList.add('aberto');
+}
+function fecharProduto(){ document.getElementById('modal').classList.remove('aberto'); }
+function filtrarCategoria(cat,btn){
+  document.querySelectorAll('#abas .aba').forEach(b=>b.classList.remove('ativa'));
+  btn.classList.add('ativa');
+  document.querySelectorAll('.categoria').forEach(s=>{
+    s.style.display = (cat==='todas' || s.id==='cat-'+cat) ? '' : 'none';
+  });
+}
+function modoTipo(btn,modo){
+  const tipo = btn.closest('.tipo');
+  tipo.querySelectorAll('.capsula button').forEach(b=>b.classList.remove('ativa'));
+  btn.classList.add('ativa');
+  tipo.querySelectorAll('.card').forEach(c=>{
+    const ehQ = c.querySelector('.selo').classList.contains('q');
+    c.style.display = (modo==='ambos' || (modo==='qualidade'&&ehQ) || (modo==='preco'&&!ehQ)) ? '' : 'none';
+  });
+}
+function filtrar(q){
+  q = q.toLowerCase();
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
