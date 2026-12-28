@@ -62,5 +62,39 @@
    "foto": "https://http2.mlstatic.com/D_NQ_NP_658820-MLB124436647355_122026-O.webp",
    "link": "https://meli.la/1uh3JRn"
   }
+ },
+ {
+  "nome": "Jaqueta Corta Vento Forrada Masculina Impermeável",
+  "marca": "Rock Saints",
+  "preco": "R$ 75,19",
+  "foto": "https://http2.mlstatic.com/D_NQ_NP_740694-MLB115054423450_082026-O-jaqueta-corta-vento-forrada-masculina-impermeavel.webp",
+  "link": "https://meli.la/2PSFQHG",
+  "slug": "jaqueta-corta-vento",
+  "vezes": 1,
+  "par_preco": {
+   "nome": "Jaqueta Corta Vento Masculino Casaco Impermeável",
+   "marca": "LN",
+   "preco": "R$ 43,99",
+   "foto": "https://http2.mlstatic.com/D_NQ_NP_625245-MLA111447630952_052026-O-jaqueta-corta-vento-masculino-casaco-impermeavel.webp",
+   "link": "https://meli.la/1oGD3Hx"
+  },
+  "pedido_original": "jaqueta"
+ },
+ {
+  "nome": "Calça Cargo Feminina Masculina Festa Balada + Corrente",
+  "marca": "Plataforma Online",
+  "preco": "R$ 151,09",
+  "foto": "https://http2.mlstatic.com/D_NQ_NP_872054-MLB87306010989_072025-O.webp",
+  "link": "https://meli.la/1UP7uWh",
+  "slug": "calca-gotica-masculina",
+  "vezes": 1,
+  "par_preco": {
+   "nome": "Calça Moletom Algodão Modelo Gótico Raios Streetwear Casual",
+   "marca": "Marav's",
+   "preco": "R$ 55,90",
+   "foto": "https://http2.mlstatic.com/D_NQ_NP_893683-MLB98116659559_112025-O.webp",
+   "link": "https://meli.la/2yuMSNv"
+  },
+  "pedido_original": "calça gótica masculina"
  }
 ]
