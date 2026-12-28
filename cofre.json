@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "nome": "Baralho Bicycle Standard Azul Cartas Poker Cards Premium",
+  "marca": "Bicycle",
+  "preco": "R$ 82,52",
+  "link": "https://meli.la/1rARDmH",
+  "slug": "baralho-bicycle-standard-azul",
+  "vezes": 1,
+  "par_preco": {
+   "nome": "Baralho Copag 139 Vermelho Naipe Normal",
+   "marca": "Copag",
+   "preco": "R$ 19,99",
+   "foto": "https://http2.mlstatic.com/D_NQ_NP_677085-MLA99587773884_122025-O.webp",
+   "link": "https://meli.la/2xwPuyQ"
+  },
+  "pedido_original": "baralho (teste do Rey)"
+ }
+]
