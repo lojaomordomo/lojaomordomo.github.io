@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#0d1526"/>
+  <rect x="24" y="24" width="552" height="552" rx="28" fill="none" stroke="#2b3f66" stroke-width="3"/>
+  <g fill="none" stroke="#5f7bb3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="170" y="215" width="260" height="190" rx="14"/>
+    <circle cx="300" cy="290" r="34"/>
+    <path d="M170 370 L245 305 L310 355 L360 320 L430 380"/>
+    <path d="M185 230 L415 390" stroke="#c8a24a"/>
+  </g>
+  <text x="300" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#c8a24a" letter-spacing="4">O MORDOMO</text>
+  <text x="300" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#e8ecf4">Produto sem foto</text>
+  <text x="300" y="508" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="bold" fill="#e8ecf4">no Mercado Livre</text>
+  <text x="300" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#8fa3c8">O anúncio original não traz imagem.</text>
+</svg>
