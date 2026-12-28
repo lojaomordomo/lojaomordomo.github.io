@@ -30,5 +30,21 @@
    "link": "https://meli.la/1Ss2St7"
   },
   "pedido_original": "bengala"
+ },
+ {
+  "nome": "Camiseta Jujutsu Kaisen | Sukuna [unissex]",
+  "marca": "Lojapanache",
+  "preco": "R$ 44,90",
+  "foto": "https://http2.mlstatic.com/D_NQ_NP_843095-MLB100762124945_122025-O.webp",
+  "link": "https://meli.la/1LpCYZv",
+  "slug": "blusa-do-sukuna",
+  "vezes": 1,
+  "par_preco": {
+   "nome": "Camiseta Blusa Anime Jujutsu Kaisen Satoru Gojo Sukuna Verão",
+   "marca": "Geek Jr",
+   "preco": "R$ 32,90",
+   "foto": "https://http2.mlstatic.com/D_NQ_NP_745391-MLB82871493047_032025-O.webp",
+   "link": "https://meli.la/1inxXCZ"
+  }
  }
 ]
