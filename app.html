@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Mordomo — baixar o aplicativo</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#060b1d;color:#e8eefc;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+  .box{max-width:420px;width:100%;background:#0d1830;border:1px solid #2b4470;border-radius:18px;padding:28px 22px;text-align:center}
+  h1{font-size:22px;margin:0 0 10px}
+  p{color:#9fb2d8;line-height:1.5;font-size:15px}
+  button{background:#2dd4ff;color:#04222e;border:none;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+  .ok{color:#4ade80;font-weight:600}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🛎️ O Mordomo</h1>
+  <p id="msg">Preparando seu download…</p>
+  <button id="btn" style="display:none" onclick="baixar()">📱 Baixar o aplicativo</button>
+  <p style="font-size:13px">Ao instalar, o Android pode pedir sua confirmação — é o aplicativo oficial da Loja O Mordomo, o mesmo desta loja.</p>
+</div>
+<script>
+function baixar(){
+  var msg = document.getElementById('msg');
+  fetch('mordomo.apk.b64').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
+    var bin = atob(t.replace(/\s/g,'')), arr = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+    var url = URL.createObjectURL(new Blob([arr], {type:'application/vnd.android.package-archive'}));
+    var a = document.createElement('a'); a.href = url; a.download = 'mordomo.apk';
+    document.body.appendChild(a); a.click(); a.remove();
+    msg.innerHTML = '<span class="ok">Download iniciado!</span> Abra o arquivo <b>mordomo.apk</b> nas suas notificações ou downloads para instalar.';
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 30000);
+  }).catch(function(){
+    msg.textContent = 'Não consegui baixar automaticamente. Toque no botão abaixo para tentar de novo.';
+    document.getElementById('btn').style.display = '';
+  });
+}
+window.addEventListener('load', baixar);
+</script>
+</body>
+</html>
