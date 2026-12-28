@@ -79,5 +79,22 @@
    "link": "https://meli.la/1oGD3Hx"
   },
   "pedido_original": "jaqueta"
+ },
+ {
+  "nome": "Calça Cargo Feminina Masculina Festa Balada + Corrente",
+  "marca": "Plataforma Online",
+  "preco": "R$ 151,09",
+  "foto": "https://http2.mlstatic.com/D_NQ_NP_872054-MLB87306010989_072025-O.webp",
+  "link": "https://meli.la/1UP7uWh",
+  "slug": "calca-gotica-masculina",
+  "vezes": 1,
+  "par_preco": {
+   "nome": "Calça Moletom Algodão Modelo Gótico Raios Streetwear Casual",
+   "marca": "Marav's",
+   "preco": "R$ 55,90",
+   "foto": "https://http2.mlstatic.com/D_NQ_NP_893683-MLB98116659559_112025-O.webp",
+   "link": "https://meli.la/2yuMSNv"
+  },
+  "pedido_original": "calça gótica masculina"
  }
 ]
