@@ -1,1 +1,1 @@
-{"versionCode": 3, "versionName": "1.2", "notas": "o aviso agora usa o alarme forte do sistema, igual ao despertador, e a loja sincroniza a data na hora quando o relógio muda."}
+{"versionCode": 4, "versionName": "1.3", "notas": "o aviso agora usa a mesma receita do Rotiny: alarme do sistema com a permissão de alarmes exatos, som de alarme e reagendamento ao atualizar o app, reiniciar ou mudar o relógio."}
