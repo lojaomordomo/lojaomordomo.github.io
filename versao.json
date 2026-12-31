@@ -1,1 +1,1 @@
-{"versionCode": 10, "versionName": "1.8", "notas": "o aplicativo voltou a abrir normalmente e agora recebe o aviso do carteiro: quando um produto novo entra na loja, a notificacao chega aqui no seu celular, mesmo com o aplicativo fechado."}
+{"versionCode": 11, "versionName": "1.9", "notas": "agora o aplicativo pede a permissao de notificacao logo na primeira abertura, pra o carteiro conseguir avisar quando chegar produto novo; e a aba Categorias mostra tambem as 16 categorias do Uma vez so"}
