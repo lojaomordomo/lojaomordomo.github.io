@@ -1,1 +1,1 @@
-{"versionCode": 13, "versionName": "2.1", "notas": "diagnostico do carteiro ajustado: o relatorio vai pra pasta certa do banco de dados"}
+{"versionCode": 14, "versionName": "2.2", "notas": "carteiro consertado: entrou a peca que faltava pro aviso de produto novo funcionar; e agora todo produto da loja tem as tres opcoes, com o Menor Preco sem filtro repetindo o Melhor Preco onde nao existe opcao mais barata"}
